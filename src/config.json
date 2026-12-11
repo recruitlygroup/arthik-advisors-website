@@ -1,0 +1,8 @@
+{
+  "_comment": "Site settings. Edit, then run: python3 src/build.py",
+  "base_url": "https://arthik-advisors-website.aarthikadvisors-np.workers.dev/",
+  "ga4_id": "",
+  "turnstile_site_key": "",
+  "show_founding_offer": true,
+  "noindex_pages": ["privacy.html", "terms.html", "engagement.html", "404.html"]
+}

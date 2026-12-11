@@ -1,0 +1,25 @@
+/* Shared by every page: mobile menu, consent banner, form states. */
+.navtoggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line,#E7E1D7);background:transparent;color:inherit;cursor:pointer;place-items:center;order:3;flex:none}
+.navtoggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+.navtoggle:focus-visible{outline:3px solid #C46B4A;outline-offset:2px}
+@media(max-width:1120px){
+  .navtoggle{display:grid}
+  .nav .wrap{position:relative}
+  .nav .btn{order:2;margin-left:auto}
+  .nav .menu.open{display:flex;position:absolute;top:100%;left:max(4vw,16px);right:max(4vw,16px);flex-direction:column;gap:0;margin:0;padding:8px;background:var(--bg,#F8F6F2);border:1px solid var(--line,#E7E1D7);border-radius:16px;box-shadow:0 30px 60px -24px rgba(26,35,50,.3);z-index:40}
+  .nav .menu.open a{padding:14px 16px;border-radius:10px;border-bottom:0;font-size:17px}
+  .nav .menu.open a:hover,.nav .menu.open a[aria-current]{background:var(--card,#F1EDE6)}
+}
+@media(max-width:560px){.navtoggle{margin-left:auto}}
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;background:#1A2332;color:#F8F6F2;border-radius:16px;padding:18px 20px;box-shadow:0 30px 60px -24px rgba(26,35,50,.4);font:15px/1.5 Inter,system-ui,sans-serif}
+.consent p{margin:0 0 12px}.consent a{color:#D4845A}.consent .row{display:flex;gap:10px;flex-wrap:wrap}
+.consent button{min-height:44px;padding:10px 18px;border-radius:12px;font:600 15px Inter,sans-serif;cursor:pointer;border:1.5px solid #F8F6F2;background:transparent;color:#F8F6F2}
+.consent button.yes{background:#B05A3C;border-color:#B05A3C;color:#fff}
+.fstatus{border-radius:14px;padding:16px 18px;font-size:15.5px;margin:0 0 18px}
+.fstatus.bad{background:#F9E3E3;color:#7A2424;border:1px solid #E7B4B4}
+.fstatus.ok{background:#E3EAE7;color:#1A2332;border:1px solid #C9D6D1}
+.fstatus ul{margin:8px 0 0;padding-left:20px}.fstatus a{color:inherit;font-weight:600}
+[aria-invalid=true]{border-color:#A63D3D!important;box-shadow:0 0 0 1px #A63D3D}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.btn[aria-busy=true]{opacity:.7;cursor:progress}
+@media print{.nav,.top,.fwa,.consent,footer{display:none!important}body.printsec section{display:none!important}body.printsec section.printing{display:block!important}body.printsec .out{background:#fff!important;color:#1A2332!important}}

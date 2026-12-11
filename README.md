@@ -15,30 +15,25 @@ Static website for Arthik Advisors, an outsourced bookkeeping, payroll and accou
 
 Shared styles are in `site.css`.
 
+## Structure
+
+- `src/`: page sources, content, build scripts, `config.json` (site settings) and `team.json` (team profiles)
+- `src/worker/`: Cloudflare Worker for the enquiry API
+- `public/`: the generated website (committed; this is what Cloudflare serves)
+- `tests/`: unit tests
+- `docs/`: audit, compliance checklist, security readiness, enquiry backend, analytics and deployment guides
+
 ## Editing
 
-The homepage is a standalone file. Core pages are built from bodies in `src/parts/`. Service, country, software and hub pages are generated from the content files `src/content_int.py`, `src/content_np.py`, `src/content_geo.py`, `src/content_sw.py` and `src/hubs.py` through the template in `src/longtail.py`, with FAQ, Service and Breadcrumb structured data. Rebuild everything with:
+The homepage source is `src/static/index.html`. Core pages are built from bodies in `src/parts/`. Service, country, software, industry and hub pages are generated from `src/content_*.py` and `src/hubs.py` through `src/longtail.py`; the blog from `src/blog.py` and `src/articles_*.py`. Rebuild and test with:
 
 ```
 python3 src/build.py
+npm test
 ```
 
-Edit the part, run the build, commit the generated HTML.
-
-## Settings in `src/build.py`
-
-- `BASE`: the site's public address, used in `sitemap.xml` and `robots.txt`. Change it to `https://arthikadvisors.com/` when the custom domain is live, then rebuild.
-- `GA_ID`: your Google Analytics 4 measurement ID (`G-…`). When set, the build adds analytics and WhatsApp click tracking to every page.
-
-## Hosting
-
-Plain HTML and CSS with no build step needed to serve it. Works on GitHub Pages, Netlify, Cloudflare Pages or any web host. Fonts load from Google Fonts.
+Commit `src/` and `public/` together. See `docs/DEPLOYMENT.md` before deploying.
 
 ## Before launch
 
-- Legal pages are drafts for legal review.
-- Add team names, qualifications and approved case study figures.
-- Connect the proposal form to a CRM and add a booking calendar link.
-- Have the Nepal VAT/TDS rates in the free tools and Nepal service pages checked by a tax professional.
-- Have all Nepali-language lines checked by a native speaker.
-- Add partner status for Xero, QuickBooks or MYOB only if held.
+See `docs/AUDIT.md` (section 6) and `docs/COMPLIANCE-CHECKLIST.md`.

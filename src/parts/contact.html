@@ -47,11 +47,15 @@
 </section>
 
 <section class="band alt" id="form"><div class="wrap cg">
-  <form class="fm" id="fm" novalidate>
-    <div class="hd"><h2 style="font-size:clamp(24px,2.6vw,30px)">Get a Fixed-Price Proposal</h2><span id="stepn">Step 1 of 4 · about 90 seconds</span></div>
-    <div class="bar"><i id="bar" style="width:25%"></i></div>
+  <form class="fm" id="fm" novalidate aria-labelledby="fm-h">
+    <div class="hd"><h2 id="fm-h" style="font-size:clamp(24px,2.6vw,30px)">Get a Fixed-Price Proposal</h2><span id="stepn" aria-live="polite">Step 1 of 4</span></div>
+    <div class="bar" aria-hidden="true"><i id="bar" style="width:25%"></i></div>
+    <div id="fstatus" tabindex="-1"></div>
     <div id="steps"></div>
+    <div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div id="ts"></div>
     <div class="nav2" id="nav2"><button type="button" class="btn s" id="back" hidden>Back</button><button type="submit" class="btn p" id="next" style="margin-left:auto">Continue</button></div>
+    <p class="mut" style="font-size:13.5px;margin-top:16px">Please don't attach or paste financial documents here. If we work together, we'll set up a secure way to share them.</p>
   </form>
   <aside class="side">
     <div class="clock"><div><span>Your time</span><strong id="tu">--:--</strong></div><div><span>Kathmandu</span><strong id="tk">--:--</strong><span class="ledger"></span></div></div>
@@ -69,42 +73,68 @@
 <script>
 {
 const $=id=>document.getElementById(id);
-const st={};let i=0;
-const ch=(k,label,opts,multi,hint)=>({k,html:`<fieldset class="q"><legend>${label}${hint?` <span class="hint">${hint}</span>`:''}</legend><div class="ch">${opts.map(o=>`<label><input type="${multi?'checkbox':'radio'}" name="${k}" value="${o}"><span>${o}</span></label>`).join('')}</div></fieldset><p class="err" data-e="${k}">Please choose an option.</p>`,req:!multi||true});
-const tx=(k,label,type,opt,ph)=>({k,opt,html:`<div class="q"><label for="f-${k}">${label}${opt?' <span class="hint">(optional)</span>':''}</label><input id="f-${k}" name="${k}" type="${type}" autocomplete="${{name:'name',email:'email',company:'organization',phone:'tel',site:'url'}[k]||'off'}" placeholder="${ph||''}"></div><p class="err" data-e="${k}">Please fill this in.</p>`});
-const S1=[ch('location','Where is your business based?',['Australia','USA','New Zealand','UK','Europe (other)','Canada','Nepal','Other']),ch('role','What best describes you?',['A business owner or manager','An accounting or bookkeeping firm','A foreign company with an entity in Nepal','Other'])];
-const INT=[
- [ch('software','Which accounting software do you use?',['Xero','QuickBooks Online','MYOB','NetSuite','Sage','Other','None yet'],1,'Choose all that apply'),ch('volume','Roughly how many transactions a month?',['Under 100','100–300','300–750','750–2,000','2,000+','Not sure'],0,'Bank lines + bills + invoices'),ch('accounts','How many bank, card and payment accounts?',['1–2','3–5','6–10','10+']),ch('payroll','Payroll support? How many employees?',['No','1–10','11–25','26–100','100+'])],
- [ch('needs','What do you need help with?',['Ongoing bookkeeping','Reconciliations','Accounts payable','Accounts receivable','Month-end close','Management reports','Payroll support','BAS/GST/VAT preparation','Catch-up / clean-up','White-label capacity','Dedicated bookkeeper'],1,'Choose all that apply'),ch('problem','What is the biggest problem right now?',['Books are behind','Too expensive in-house','Staff turnover','Errors in the numbers','No useful reports','Tax deadline approaching','Busy-season capacity'],1),ch('current','Are your books up to date?',['Yes, current','1–3 months behind','3–12 months behind','More than 12 months behind']),{firm:1,...ch('files','How many client files would you like help with?',['1–5','6–20','21–50','50+'])}],
-];
-const NP=[
- [ch('entity','Type of entity',['Private Limited','Public Limited','Proprietorship / Partnership','Foreign-owned company / branch','NGO / INGO','Not registered yet']),ch('vat','Is the business VAT registered?',['Yes','No, PAN only','Not sure','Need help registering']),ch('staff','Number of employees',['0–5','6–15','16–40','40+']),ch('ssf','Registered with SSF?',['Yes','No','Not sure'])],
- [ch('needs','What do you need?',['Bookkeeping','VAT returns','TDS / e-TDS','Payroll & SSF','Income tax return support','Financial statements','Company registration / OCR','Cash-flow & reports'],1,'Choose all that apply'),ch('volume','Bills and invoices a month',['Under 50','50–200','200–500','500+']),ch('software','Software used',['Tally','Excel','Other software','Manual / none']),ch('overdue','Any filings overdue?',['No','Yes, VAT','Yes, TDS','Yes, income tax','Yes, OCR','Not sure'],1)],
-];
-const S4=()=>[ch('timing','When do you want to start?',st.location==='Nepal'?['This month','Next month','Before fiscal year-end','Just researching']:['Immediately','Within 30 days','1–3 months','Just researching']),
- {k:'_two',html:'<div class="two">'},tx('name','Name','text'),tx('company','Company name','text'),{k:'_end',html:'</div><div class="two">'},
- tx('email','Email','email',st.location==='Nepal'),tx('phone','Phone or WhatsApp','tel',st.location!=='Nepal','+61 …'),{k:'_end2',html:'</div>'},
- ch('contact','Preferred contact',st.location==='Nepal'?['Call','WhatsApp','Email','Office visit']:['Email','Phone','WhatsApp','Video call']),
- {k:'consent',html:'<label class="cons"><input type="checkbox" name="consent" value="yes"><span>I agree to Arthik Advisors contacting me about this enquiry and handling my details under the Privacy Policy.</span></label><p class="err" data-e="consent">Please tick to continue.</p>'}];
-const steps=()=>{const n=st.location==='Nepal';const b=n?NP:INT;const firm=st.role==='An accounting or bookkeeping firm';return [S1,b[0],b[1].filter(q=>!q.firm||firm),S4()]};
-const lab={location:'Based in',role:'Type',software:'Software',volume:'Monthly volume',accounts:'Accounts',payroll:'Payroll',needs:'Needs',problem:'Biggest problem',current:'Books status',files:'Client files',entity:'Entity',vat:'VAT',staff:'Employees',ssf:'SSF',overdue:'Overdue filings',timing:'Start',name:'Name',company:'Company',email:'Email',phone:'Phone',contact:'Preferred contact'};
-const draw=()=>{const s=steps();const qs=s[i];
- $('steps').innerHTML=qs.map(q=>q.html).join('');
- qs.forEach(q=>{const v=st[q.k];if(v==null)return;document.querySelectorAll(`[name="${q.k}"]`).forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=Array.isArray(v)?v.includes(el.value):el.value===v;else el.value=v})});
- $('stepn').textContent=`Step ${i+1} of 4 · about 90 seconds`;$('bar').style.width=((i+1)*25)+'%';$('back').hidden=i===0;$('next').textContent=i===3?'Review and send':'Continue';};
-const read=()=>{const qs=steps()[i];let ok=true;qs.forEach(q=>{if(q.k.startsWith('_'))return;const els=[...document.querySelectorAll(`[name="${q.k}"]`)];if(!els.length)return;
- let v;if(els[0].type==='checkbox'&&q.k!=='consent')v=els.filter(e=>e.checked).map(e=>e.value);else if(els[0].type==='radio')v=(els.find(e=>e.checked)||{}).value;else if(q.k==='consent')v=els[0].checked;else v=els[0].value.trim();
- st[q.k]=v;const empty=v==null||v===''||v===false||(Array.isArray(v)&&!v.length);const e=document.querySelector(`[data-e="${q.k}"]`);
- let bad=empty&&!q.opt;if(q.k==='email'&&v&&!/^\S+@\S+\.\S+$/.test(v)){bad=true;if(e)e.textContent='Please enter a valid email.'}
- if(e)e.classList.toggle('on',bad);if(bad)ok=false});return ok};
-const summary=()=>Object.keys(lab).filter(k=>st[k]&&(!Array.isArray(st[k])||st[k].length)).map(k=>`${lab[k]}: ${Array.isArray(st[k])?st[k].join(', '):st[k]}`).join('\n');
-const done=()=>{const t='Proposal request for Arthik Advisors\n\n'+summary();
- $('fm').innerHTML=`<div class="hd"><h2 style="font-size:clamp(24px,2.6vw,30px)">Thanks${st.name?', '+st.name.split(' ')[0].replace(/[<>&"']/g,''):''}. One last step.</h2></div><div class="bar"><i style="width:100%"></i></div><p class="mut">Send your answers to us and we will reply with a fixed-price proposal within 2 business days. Nothing has been sent yet.</p><div class="sum" id="sum"></div><div class="ctas"><a class="btn p" id="sendwa" href="#">Send on WhatsApp</a><button type="button" class="btn s" id="copy">Copy answers</button></div><p class="mut" style="font-size:14px;margin-top:14px">Prefer email? Paste your answers into an email to hello@arthikadvisors.com.</p>`;
- $('sum').textContent=t;$('sendwa').href='https://wa.me/9779869085790?text='+encodeURIComponent(t);
- $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Select the text above to copy'}};
- $('fm').scrollIntoView({block:'start'})};
-$('fm').addEventListener('submit',e=>{e.preventDefault();if(!read())return;if(i<3){i++;draw();$('fm').scrollIntoView({block:'start'})}else done()});
-$('back').onclick=()=>{read();i--;draw()};
+const O={international:{country:["Australia","United Kingdom","United States","New Zealand","Ireland","Germany","Other Europe","UAE","Canada","Other"],business_type:["Business owner or manager","Accounting or bookkeeping firm","Company with operations in Nepal","Other"],software:["Xero","QuickBooks Online","MYOB","NetSuite","Sage","Other","None yet"],volume:["Under 100","100–300","300–750","750–2,000","2,000+","Not sure"],employees:["None","1–10","11–25","26–100","100+"],services:["Ongoing bookkeeping","Reconciliations","Accounts payable","Accounts receivable","Month-end close","Management reports","Payroll support","BAS/GST/VAT preparation support","Catch-up / clean-up","White-label capacity","Dedicated bookkeeper"],current:["Do it ourselves","In-house bookkeeper","Local accountant or bookkeeper","Another outsourced provider","Nothing in place"],start:["Immediately","Within 30 days","1–3 months","Just researching"]},
+nepal:{location:["Kathmandu","Lalitpur","Bhaktapur","Pokhara","Other Nepal"],business_type:["Private Limited","Public Limited","Proprietorship / Partnership","Foreign-owned company / branch","NGO / INGO","Not registered yet"],industry:["Trading / distribution","IT / software","Education consultancy","Hospitality / travel","Construction","Manufacturing","Services","Other"],pan_vat:["VAT registered","PAN only","Not sure","Need help registering"],volume:["Under 50","50–200","200–500","500+"],employees:["0–5","6–15","16–40","40+"],services:["Bookkeeping","VAT returns","TDS / e-TDS","Payroll & SSF","Income tax return support","Financial statements","OCR compliance","Management reports / cash flow","Financial advisory"],current:["Do it ourselves","Part-time accountant","Full-time accountant","Another firm","Nothing in place"],start:["This month","Next month","Before fiscal year-end","Just researching"]}};
+const L={country:"Where is your business based?",business_type:"What best describes you?",software:"Which accounting software do you use?",volume:"Roughly how many transactions a month?",employees:"How many employees are on payroll?",services:"Which services do you need?",current:"How is your accounting done today?",start:"When would you like to start?",location:"Where is your business?",industry:"Industry",pan_vat:"PAN / VAT status",market:"Where is your business?"};
+const HINT={software:"Choose all that apply",volume:"Bank lines, bills and invoices together",services:"Choose all that apply"};
+const MULTI=new Set(["software","services"]);
+const STEPS={international:[["market","country","business_type"],["software","volume","employees"],["services","current","start"],["contact"]],nepal:[["market","location","business_type","industry"],["pan_vat","volume","employees"],["services","current","start"],["contact"]]};
+const st={market:"international",answers:{},contact:{},consent:false};let i=0,t0=Date.now(),started=false,busy=false;
+const idem=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+try{const pf=JSON.parse(sessionStorage.getItem('aa_prefill')||'null');if(pf){if(pf.market)st.market=pf.market;Object.assign(st.answers,pf.answers||{});sessionStorage.removeItem('aa_prefill')}}catch(e){}
+if(!Object.keys(st.answers).length&&st.market==='international'){const j=(window.AA_journey&&AA_journey())||'';if(j==='nepal')st.market='nepal'}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const err=k=>`<p class="err" id="e-${k}" data-e="${k}"></p>`;
+function choice(k){const multi=MULTI.has(k),opts=k==="market"?[["international","International business or firm"],["nepal","Business in Nepal · नेपाली व्यवसाय"]]:O[st.market][k].map(x=>[x,x]);
+ const cur=k==="market"?st.market:st.answers[k];
+ return `<fieldset class="q" id="q-${k}" aria-describedby="e-${k}"><legend>${L[k]} <span aria-hidden="true">*</span>${HINT[k]?` <span class="hint">${HINT[k]}</span>`:''}</legend><div class="ch">${opts.map(([v,t])=>`<label><input type="${multi?'checkbox':'radio'}" name="${k}" value="${esc(v)}"${(multi?(cur||[]).includes(v):cur===v)?' checked':''}><span>${esc(t)}</span></label>`).join('')}</div></fieldset>${err(k)}`}
+function field(k,label,type,req,ac,ph){const v=st.contact[k]||'';return `<div class="q"><label for="f-${k}">${label}${req?' <span aria-hidden="true">*</span>':' <span class="hint">(optional)</span>'}</label><input id="f-${k}" name="${k}" type="${type}" autocomplete="${ac}" value="${esc(v)}"${ph?` placeholder="${ph}"`:''}${req?' aria-required="true"':''} aria-describedby="e-${k}"></div>${err(k)}`}
+function contactStep(){const np=st.market==='nepal';const pc=np?['Call','WhatsApp','Email','Office visit']:['Email','Phone','WhatsApp','Video call'];
+ return `<div class="two">${field('name','Your name','text',1,'name')}${field('company','Company name','text',1,'organization')}</div><div class="two">${np?field('phone','Mobile or WhatsApp','tel',1,'tel','98XXXXXXXX')+field('email','Email','email',0,'email'):field('email','Work email','email',1,'email')+field('phone','Phone or WhatsApp','tel',0,'tel','+61 …')}</div>
+ <div class="q"><label for="f-preferred">Preferred contact <span class="hint">(optional)</span></label><select id="f-preferred" name="preferred"><option value="">No preference</option>${pc.map(x=>`<option${st.contact.preferred===x?' selected':''}>${x}</option>`).join('')}</select></div>
+ ${np?`<div class="q"><label for="f-language">Preferred language <span class="hint">(optional)</span></label><select id="f-language" name="language"><option value="">No preference</option><option${st.contact.language==='English'?' selected':''}>English</option><option value="Nepali"${st.contact.language==='Nepali'?' selected':''}>नेपाली (Nepali)</option></select></div>`:''}
+ <div class="q"><label for="f-message">Anything else we should know? <span class="hint">(optional, no financial details please)</span></label><textarea id="f-message" name="message" maxlength="1000">${esc(st.contact.message||'')}</textarea></div>
+ <label class="cons" id="q-consent"><input type="checkbox" id="f-consent" name="consent"${st.consent?' checked':''} aria-describedby="e-consent"><span>I agree to Arthik Advisors using these details to reply to my enquiry, as described in the <a href="privacy.html">Privacy Policy</a>. <span aria-hidden="true">*</span></span></label>${err('consent')}`}
+function draw(){const s=STEPS[st.market][i];$('steps').innerHTML=s.map(k=>k==='contact'?contactStep():choice(k)).join('');
+ $('stepn').textContent=`Step ${i+1} of 4`;$('bar').style.width=((i+1)*25)+'%';$('back').hidden=i===0;$('next').textContent=i===3?'Send enquiry':'Continue';
+ if(i===3)renderTurnstile()}
+function read(){const s=STEPS[st.market][i];s.forEach(k=>{if(k==='market'){const el=document.querySelector('[name=market]:checked');if(el&&el.value!==st.market){st.market=el.value;st.answers={}}return}
+ if(k==='contact'){['name','company','email','phone','preferred','language','message'].forEach(f=>{const el=$('f-'+f);if(el)st.contact[f]=el.value.trim()});st.consent=$('f-consent').checked;return}
+ const els=[...document.querySelectorAll(`[name="${k}"]`)];st.answers[k]=MULTI.has(k)?els.filter(e=>e.checked).map(e=>e.value):(els.find(e=>e.checked)||{}).value})}
+const EM=/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/,PH=/^[+()\-\s0-9]{7,20}$/;
+function check(){const s=STEPS[st.market][i],e={};s.forEach(k=>{if(k==='market')return;if(k==='contact'){const c=st.contact,np=st.market==='nepal';
+ if((c.name||'').length<2)e.name='Enter your name.';if((c.company||'').length<2)e.company='Enter your company name.';
+ if(np){if(!PH.test(c.phone||''))e.phone='Enter a valid mobile or WhatsApp number.';if(c.email&&!EM.test(c.email))e.email='Enter a valid email address, or leave it blank.'}
+ else{if(!EM.test(c.email||''))e.email='Enter a valid email address.';if(c.phone&&!PH.test(c.phone))e.phone='Enter a valid phone number, or leave it blank.'}
+ if(!st.consent)e.consent='Please tick to agree before sending.';return}
+ const v=st.answers[k];if(MULTI.has(k)?!(v&&v.length):!v)e[k]=MULTI.has(k)?'Choose at least one option.':'Choose an option.'});return e}
+function showErrors(e,fromServer){document.querySelectorAll('[data-e]').forEach(p=>{p.textContent='';p.classList.remove('on')});document.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+ const ks=Object.keys(e);if(!ks.length){$('fstatus').innerHTML='';return true}
+ ks.forEach(k=>{const p=$('e-'+k);if(p){p.textContent=e[k];p.classList.add('on')}const f=$('f-'+k)||$('q-'+k);if(f)f.setAttribute('aria-invalid','true')});
+ $('fstatus').innerHTML=`<div class="fstatus bad" role="alert"><b>${ks.length===1?'Please fix 1 thing':'Please fix '+ks.length+' things'} before continuing:</b><ul>${ks.map(k=>`<li><a href="#${$('f-'+k)?'f-'+k:'q-'+k}">${esc(e[k])}</a></li>`).join('')}</ul></div>`;
+ $('fstatus').focus();return false}
+function summary(){const a=st.answers,c=st.contact;return ['Enquiry for Arthik Advisors ('+(st.market==='nepal'?'Nepal':'International')+')',...Object.keys(a).map(k=>`${L[k]||k}: ${Array.isArray(a[k])?a[k].join(', '):a[k]}`),'',`Name: ${c.name}`,`Company: ${c.company}`,c.email?`Email: ${c.email}`:'',c.phone?`Phone: ${c.phone}`:''].filter(Boolean).join('\n')}
+let tsToken='';
+function renderTurnstile(){const key=(window.AA_CONFIG||{}).turnstile;if(!key||$('ts').dataset.done)return;$('ts').dataset.done=1;
+ window.aaTs=t=>{tsToken=t};const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;s.defer=true;document.head.appendChild(s);
+ $('ts').innerHTML=`<div class="cf-turnstile" data-sitekey="${esc(key)}" data-callback="aaTs" style="margin:4px 0 16px"></div>`}
+function fallback(msg){const t=summary();$('fstatus').innerHTML=`<div class="fstatus bad" role="alert"><b>${msg}</b><p style="margin-top:8px">Nothing has been sent. Please send your details another way and we'll reply the same business day:</p><div class="ctas" style="margin-top:12px"><a class="btn wa" href="https://wa.me/9779869085790?text=${encodeURIComponent(t)}">Send on WhatsApp</a><button type="button" class="btn s" id="cpy">Copy my answers</button></div><p style="margin-top:10px;font-size:14px">Or email hello@arthikadvisors.com.</p></div>`;
+ $('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('cpy').textContent='Copied'}catch(e){$('cpy').textContent='Copy not available'}};$('fstatus').focus()}
+async function submit(){if(busy)return;busy=true;const b=$('next');b.setAttribute('aria-busy','true');b.disabled=true;b.textContent='Sending…';
+ const src=Object.assign({},window.AA_source?AA_source():{},{page:location.pathname,journey:window.AA_journey?AA_journey():''});
+ const body={market:st.market,answers:st.answers,contact:st.contact,consent:st.consent,website:$('f-website').value,elapsed_ms:Date.now()-t0,idempotency_key:idem,source:src,turnstile_token:tsToken};
+ let r,d={};try{r=await fetch('/api/enquiry',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});d=await r.json().catch(()=>({}))}catch(e){r=null}
+ busy=false;b.removeAttribute('aria-busy');b.disabled=false;b.textContent='Send enquiry';
+ if(r&&r.ok&&d.ok){window.aaTrack&&aaTrack('form_submit_success',{market:st.market});
+  $('fm').innerHTML=`<div class="fstatus ok" role="status" tabindex="-1" id="okmsg"><h2 style="font-size:26px;margin-bottom:8px">Thank you${st.contact.name?', '+esc(st.contact.name.split(' ')[0]):''}. Your enquiry has been sent.</h2><p>We'll reply within one business day (Sunday to Friday, Nepal time).${d.confirmation?' A confirmation email is on its way.':''}</p>${d.id&&d.id!=='accepted'?`<p style="margin-top:8px;font-size:14px">Reference: ${esc(d.id.slice(0,8))}</p>`:''}<p style="margin-top:12px">Need us sooner? <a href="https://wa.me/9779869085790">Message us on WhatsApp</a>.</p></div>`;$('okmsg').focus();return}
+ window.aaTrack&&aaTrack('form_submit_error',{market:st.market,code:(d&&d.code)||(r?String(r.status):'network')});
+ if(r&&r.status===422&&d.errors){const order=STEPS[st.market];const first=order.findIndex(s=>s.some(k=>k==='contact'?['name','company','email','phone','consent'].some(f=>d.errors[f]):d.errors[k]));if(first>-1&&first!==i){i=first;draw()}showErrors(d.errors,true);return}
+ if(r&&r.status===429){fallback('Too many attempts from your connection in the last hour.');return}
+ if(r&&r.status===400&&d.code==='verification_failed'){fallback('We could not verify the security check.');return}
+ fallback(r?'Sorry, our enquiry system is not accepting messages right now.':'Sorry, your enquiry could not be sent. Please check your connection.')}
+$('fm').addEventListener('change',()=>{if(!started){started=true;window.aaTrack&&aaTrack('form_start',{market:st.market})}const prev=st.market;read();if(st.market!==prev){draw();const f=document.querySelector('[name=market]:checked');if(f)f.focus()}});
+$('fm').addEventListener('submit',e=>{e.preventDefault();read();if(!showErrors(check()))return;if(i<3){i++;draw();window.aaTrack&&aaTrack('form_step',{step:i+1,market:st.market});$('fm').scrollIntoView({block:'start'});const f=$('steps').querySelector('input,select,textarea');if(f)f.focus({preventScroll:true})}else submit()});
+$('back').onclick=()=>{read();i--;showErrors({});draw()};
 draw();
 // clocks
 const fmt=(z)=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());

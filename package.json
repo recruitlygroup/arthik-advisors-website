@@ -1,0 +1,14 @@
+{
+  "name": "arthik-advisors-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 src/build.py",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "python3 src/build.py && wrangler dev",
+    "deploy": "python3 src/build.py && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

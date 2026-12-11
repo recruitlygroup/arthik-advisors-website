@@ -1,7 +1,14 @@
 """Wrap each page body in the shared head, header and footer."""
 import pathlib, re
 D = pathlib.Path(__file__).parent
-OUT = D.parent
+OUT = D.parent / "public"
+import json, shutil
+CFG = json.loads((D / "config.json").read_text())
+OUT.mkdir(exist_ok=True)
+(OUT / "assets").mkdir(exist_ok=True)
+for f in ("index.html", "site.css"):
+    shutil.copy(D / "static" / f, OUT / f)
+shutil.copytree(D / "static" / "assets", OUT / "assets", dirs_exist_ok=True)
 
 HEAD = """<!DOCTYPE html>
 <html lang="en">
@@ -67,6 +74,18 @@ PAGES = {
 for name, (title, search, wa) in PAGES.items():
     menu = "".join(f'<a href="{h}"{" aria-current=page" if h == name else ""}>{t}</a>' for h, t in MENU)
     body = (D / "parts" / name).read_text()
+    if "<!--TEAM-->" in body:
+        import html as _h
+        team = json.loads((D / "team.json").read_text())["members"]
+        def card(m):
+            ok = m.get("verified") and m.get("name")
+            img = f'<img src="assets/team/{_h.escape(m["photo"])}" alt="{_h.escape(m["name"])}" width="600" height="600" loading="lazy" style="width:100%;height:100%;object-fit:cover">' if ok and m.get("photo") else '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'
+            who = (f'<h3>{_h.escape(m["name"])}</h3><p style="font-weight:600;color:var(--ink);margin-top:2px">{_h.escape(m["role"])}</p>' + (f'<p>{_h.escape(m["qualifications"])}</p>' if m.get("qualifications") else "")) if ok else f'<h3>{_h.escape(m["role"])}</h3>'
+            li = f'<a class="btn g" href="{_h.escape(m["linkedin"])}" rel="noopener" style="margin-top:8px">LinkedIn</a>' if ok and m.get("linkedin") else ""
+            return f'<div class="tm"><div class="ph">{img}</div><div>{who}<p>{_h.escape(m["summary"])}</p>{li}</div></div>'
+        pending = any(not (m.get("verified") and m.get("name")) for m in team)
+        note = '<p class="mut" style="margin-top:12px">Named profiles are published once each person\'s details and qualifications have been confirmed.</p>' if pending else ""
+        body = body.replace("<!--TEAM-->", note + '<div class="team">' + "".join(card(m) for m in team) + "</div>")
     (OUT / name).write_text(HEAD.format(title=title, desc=DESC[name], search=search, extra="", menu=menu) + body + FOOT.format(wa=wa) + "</body>\n</html>\n")
     print("built", name)
 
@@ -75,23 +94,5 @@ sys.path.insert(0, str(D))
 import longtail
 built = longtail.build(HEAD, MENU, FOOT, OUT)
 
-# Site URL for sitemap.xml and robots.txt. Change to https://arthikadvisors.com/ when the custom domain is live.
-BASE = "https://recruitlygroup.github.io/arthik-advisors-website/"
-# Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". Leave empty to add no tracking.
-GA_ID = ""
-GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");'
-      'document.addEventListener("click",e=>{const a=e.target.closest("a[href*=\'wa.me\']");if(a)gtag("event","whatsapp_click",{page:location.pathname})});</script>') if GA_ID else ""
-import re as _re, datetime as _dt
-names = ["index.html"] + list(PAGES) + built
-for n in set(names):
-    f = OUT / n
-    t = f.read_text()
-    t = _re.sub(r"<!--analytics-->.*?<!--/analytics-->", "", t, flags=_re.S)
-    if GA:
-        t = t.replace("</head>", f"<!--analytics-->{GA}<!--/analytics-->\n</head>", 1)
-    f.write_text(t)
-today = _dt.date.today().isoformat()
-urls = "".join(f"<url><loc>{BASE}{'' if n == 'index.html' else n}</loc><lastmod>{today}</lastmod></url>" for n in sorted(set(names)) if n not in ("404.html",))
-(OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
-print("sitemap:", len(set(names)), "urls")
+import postprocess
+postprocess.run(OUT, CFG, ["index.html"] + list(PAGES) + built)

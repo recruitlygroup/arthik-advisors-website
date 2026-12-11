@@ -19,6 +19,11 @@ RIDGE2 = '<svg class="ridge" viewBox="0 0 1440 90" preserveAspectRatio="none" ar
 SCOPE = "We handle the operational accounting, bookkeeping, payroll processing and management reporting. Statutory tax returns, BAS lodgement, and formal audit opinions remain the responsibility of the client's locally licensed professional where regulations require it."
 HUB_OF = {"int": ("international.html", "International"), "np": ("nepal.html", "Nepal"), "geo": ("international.html", "International"), "sw": ("international.html", "Software")}
 
+EXCL = {"int": ["Lodging tax returns, BAS, GST, VAT or sales tax returns with tax authorities", "Tax advice or acting as your tax representative", "Audit or assurance opinions", "Releasing payments from your bank accounts", "Regulated financial, investment or legal advice"],
+        "np": ["Statutory audit opinions, which come from your independent ICAN-member auditor", "Representing you before the Inland Revenue Department, unless separately agreed and permitted", "Legal advice and company secretarial work", "Releasing payments from your bank accounts"]}
+DOCS = {"int": ["Named user access to your accounting software", "Bank and card statements, or connected bank feeds", "Supplier bills and sales invoices, or access to where they're kept", "Your last year-end trial balance and accounts", "Payroll reports and settings, if payroll is in scope", "Contact details for your accountant or tax agent"],
+        "np": ["PAN and VAT registration certificates", "Company registration documents from the OCR", "Statements for every bank account", "Sales and purchase invoices", "Salary details and SSF registration, if payroll is in scope", "Your last VAT, TDS and income tax filings", "Your last audited financial statements"]}
+
 STEPS = [("Day 0", "20-minute call", "We learn your software, volumes, deadlines and what is going wrong."),
          ("Within 2 business days", "Fixed-price proposal", "One monthly fee, the exact scope, and the date your report arrives."),
          ("Weeks 1–2", "Secure onboarding", "NDA, named user access, and a written Client Process File for your books."),
@@ -84,6 +89,14 @@ def body(p):
   <div class="lab">What's included</div><h2>{e(p["inc_h"])}</h2>
   <div class="inc">{inc}</div>
   <p class="scopeline">{SCOPE}</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="scopegrid">
+    <div class="card"><h3>Not included</h3><ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in p.get("excluded", EXCL["np" if np else "int"]))}</ul></div>
+    <div class="card"><h3>What we'll need from you</h3><ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in p.get("docs", DOCS["np" if np else "int"]))}</ul><p class="mut" style="font-size:14px;margin-top:10px">Shared securely once we start working together, never through the enquiry form.</p></div>
+    <div class="card"><h3>How pricing works</h3><p class="mut" style="font-size:15px;margin-top:8px">The starting price is for the smallest scope. Your fee depends on monthly transaction volume, number of accounts, payroll headcount and reporting needs, and is confirmed in a written proposal. Prices exclude taxes and software subscriptions.</p><a class="btn g" href="pricing.html{"#nepal" if np else ""}" style="margin-top:10px">See packages</a></div>
+  </div>
 </div></section>
 
 <section class="band alt"><div class="wrap two-col kh">

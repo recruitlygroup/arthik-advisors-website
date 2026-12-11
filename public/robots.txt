@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://arthik-advisors-website.aarthikadvisors-np.workers.dev/sitemap.xml

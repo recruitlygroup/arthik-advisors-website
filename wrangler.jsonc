@@ -1,0 +1,27 @@
+// Cloudflare Workers configuration for the Arthik Advisors website.
+// The static site is built into ./public by `python3 src/build.py`.
+// The Worker handles /api/* (enquiry form) and passes every other request to the static assets.
+// See docs/DEPLOYMENT.md and docs/ENQUIRY-BACKEND.md before deploying.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arthik-advisors-website",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2025-02-24",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    // Where internal lead notifications go, and the verified sender address (Resend). Leave empty until set up.
+    "NOTIFY_TO": "",
+    "MAIL_FROM": ""
+  }
+  // To store leads in Cloudflare KV, create a namespace and uncomment:
+  // "kv_namespaces": [{ "binding": "LEADS", "id": "<your-namespace-id>" }]
+  //
+  // Secrets are set with `npx wrangler secret put <NAME>`, never in this file:
+  //   CRM_WEBHOOK_URL, CRM_WEBHOOK_TOKEN, RESEND_API_KEY, TURNSTILE_SECRET
+}
