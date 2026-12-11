@@ -1,0 +1,116 @@
+<style>
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.opt{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.opt:hover{transform:translateY(-2px);box-shadow:var(--shm);border-color:var(--line2)}.opt p{font-size:15px;color:var(--mut)}.opt em{font-style:normal;font-weight:600;color:var(--tct);margin-top:auto;font-size:15px}
+.opt.w{background:var(--sgl)}
+@media(max-width:860px){.opts{grid-template-columns:1fr}}
+.cg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);align-items:start}
+@media(max-width:900px){.cg{grid-template-columns:1fr}}
+.fm{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px);box-shadow:var(--shm)}
+.fm .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.fm .hd span{font-size:14px;color:var(--mut)}
+.bar{height:4px;border-radius:4px;background:var(--line);margin:16px 0 26px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sg);transition:width .3s}
+.q{margin:0 0 24px;border:0;padding:0}.q legend,.q>label{display:block;font:600 15px/1.4 Inter,sans-serif;margin:0 0 10px;padding:0}
+.q .hint{font-weight:400;color:var(--mut);font-size:14px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch label{position:relative;cursor:pointer}.ch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ch span{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:15px;transition:background .15s,border-color .15s,color .15s}
+.ch input:checked+span{background:var(--mid);border-color:var(--mid);color:var(--pap)}.ch input:focus-visible+span{outline:3px solid var(--tcd);outline-offset:2px}
+.ch label:hover span{border-color:var(--ink)}
+.fm input[type=text],.fm input[type=email],.fm input[type=tel],.fm textarea,.fm select{width:100%;min-height:48px;font:16px Inter,sans-serif;color:#1A2332;background:#fff;border:1px solid #D8D0C3;border-radius:8px;padding:10px 14px}
+.fm textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.cons{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--mut);margin-bottom:12px}.cons input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#4A6666}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
+.err{color:#A63D3D;font-size:14px;margin-top:-14px;margin-bottom:16px;display:none}.err.on{display:block}
+.sum{background:var(--card);border-radius:16px;padding:18px 20px;font-size:14.5px;white-space:pre-wrap;margin:16px 0 20px;border:1px solid var(--line);max-height:320px;overflow:auto}
+.side{display:grid;gap:14px}
+.info{background:var(--mid);color:var(--pap);border-radius:20px;padding:28px}.info b{display:block;font:700 15px Manrope,sans-serif;margin-bottom:4px;color:#D4845A}
+.info div+div{margin-top:18px}.info p{color:var(--mid3);font-size:15.5px}.info a{color:var(--pap)}
+.clock{display:grid;grid-template-columns:1fr 1fr;gap:12px}.clock div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.clock span{display:block;font-size:13.5px;color:var(--mut)}.clock strong{display:block;font:800 30px/1.1 Manrope,sans-serif;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.clock .ledger{margin-top:10px}
+.open{font-size:14px;padding:12px 16px;border-radius:12px;background:var(--sgl);color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+
+<section class="phead"><div class="wrap">
+  <div class="crumb"><a href="index.html">Home</a> / Contact</div>
+  <div class="lab">Contact</div><h1>Talk to an accountant today.</h1>
+  <p class="lead">Book a call, request a fixed-price proposal, or message us on WhatsApp. We reply the same business day.</p>
+  <div class="opts">
+    <a class="opt" href="#form"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Book a call</h3><p>A free 20-minute discovery call at a time that suits your time zone.</p><em>Book a Free 20-Minute Discovery Call →</em></a>
+    <a class="opt" href="#form"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Get a proposal</h3><p>Answer a few questions and receive a written fixed monthly price within 2 business days.</p><em>Get a Fixed-Price Proposal →</em></a>
+    <a class="opt w" href="https://wa.me/9779869085790?text=Hi%20Arthik%20Advisors%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services"><span class="ic" style="background:var(--bg)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></span><h3>WhatsApp</h3><p>Quick question? Message an accountant directly on +977 9869085790.</p><em>Chat on WhatsApp →</em></a>
+  </div>
+</div>
+<svg class="ridge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 82 L110 74 L180 60 L230 66 L300 40 L350 52 L420 26 L470 40 L540 30 L610 54 L680 44 L760 64 L840 48 L900 58 L980 34 L1040 50 L1110 42 L1180 60 L1260 52 L1340 68 L1440 62"/></svg>
+</section>
+
+<section class="band alt" id="form"><div class="wrap cg">
+  <form class="fm" id="fm" novalidate>
+    <div class="hd"><h2 style="font-size:clamp(24px,2.6vw,30px)">Get a Fixed-Price Proposal</h2><span id="stepn">Step 1 of 4 · about 90 seconds</span></div>
+    <div class="bar"><i id="bar" style="width:25%"></i></div>
+    <div id="steps"></div>
+    <div class="nav2" id="nav2"><button type="button" class="btn s" id="back" hidden>Back</button><button type="submit" class="btn p" id="next" style="margin-left:auto">Continue</button></div>
+  </form>
+  <aside class="side">
+    <div class="clock"><div><span>Your time</span><strong id="tu">--:--</strong></div><div><span>Kathmandu</span><strong id="tk">--:--</strong><span class="ledger"></span></div></div>
+    <p class="open" id="open">Checking our office hours…</p>
+    <div class="info">
+      <div><b>Phone and WhatsApp</b><p><a href="https://wa.me/9779869085790">+977 9869085790</a></p></div>
+      <div><b>Email</b><p>hello@arthikadvisors.com</p></div>
+      <div><b>Office</b><p>Mid Baneshwor, Ward No. 10, Kathmandu 44600, Bagmati Province, Nepal</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=Mid+Baneshwor+Kathmandu">Open in Google Maps</a></p></div>
+      <div><b>Hours</b><p>Sunday–Friday, 9:00–18:00 Nepal Time (UTC+5:45). Calls outside these hours by appointment.</p></div>
+    </div>
+    <p class="mut" style="font-size:14px">We never share your details, and we are happy to sign an NDA before you share any financial data.</p>
+  </aside>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const st={};let i=0;
+const ch=(k,label,opts,multi,hint)=>({k,html:`<fieldset class="q"><legend>${label}${hint?` <span class="hint">${hint}</span>`:''}</legend><div class="ch">${opts.map(o=>`<label><input type="${multi?'checkbox':'radio'}" name="${k}" value="${o}"><span>${o}</span></label>`).join('')}</div></fieldset><p class="err" data-e="${k}">Please choose an option.</p>`,req:!multi||true});
+const tx=(k,label,type,opt,ph)=>({k,opt,html:`<div class="q"><label for="f-${k}">${label}${opt?' <span class="hint">(optional)</span>':''}</label><input id="f-${k}" name="${k}" type="${type}" autocomplete="${{name:'name',email:'email',company:'organization',phone:'tel',site:'url'}[k]||'off'}" placeholder="${ph||''}"></div><p class="err" data-e="${k}">Please fill this in.</p>`});
+const S1=[ch('location','Where is your business based?',['Australia','USA','New Zealand','UK','Europe (other)','Canada','Nepal','Other']),ch('role','What best describes you?',['A business owner or manager','An accounting or bookkeeping firm','A foreign company with an entity in Nepal','Other'])];
+const INT=[
+ [ch('software','Which accounting software do you use?',['Xero','QuickBooks Online','MYOB','NetSuite','Sage','Other','None yet'],1,'Choose all that apply'),ch('volume','Roughly how many transactions a month?',['Under 100','100–300','300–750','750–2,000','2,000+','Not sure'],0,'Bank lines + bills + invoices'),ch('accounts','How many bank, card and payment accounts?',['1–2','3–5','6–10','10+']),ch('payroll','Payroll support? How many employees?',['No','1–10','11–25','26–100','100+'])],
+ [ch('needs','What do you need help with?',['Ongoing bookkeeping','Reconciliations','Accounts payable','Accounts receivable','Month-end close','Management reports','Payroll support','BAS/GST/VAT preparation','Catch-up / clean-up','White-label capacity','Dedicated bookkeeper'],1,'Choose all that apply'),ch('problem','What is the biggest problem right now?',['Books are behind','Too expensive in-house','Staff turnover','Errors in the numbers','No useful reports','Tax deadline approaching','Busy-season capacity'],1),ch('current','Are your books up to date?',['Yes, current','1–3 months behind','3–12 months behind','More than 12 months behind']),{firm:1,...ch('files','How many client files would you like help with?',['1–5','6–20','21–50','50+'])}],
+];
+const NP=[
+ [ch('entity','Type of entity',['Private Limited','Public Limited','Proprietorship / Partnership','Foreign-owned company / branch','NGO / INGO','Not registered yet']),ch('vat','Is the business VAT registered?',['Yes','No, PAN only','Not sure','Need help registering']),ch('staff','Number of employees',['0–5','6–15','16–40','40+']),ch('ssf','Registered with SSF?',['Yes','No','Not sure'])],
+ [ch('needs','What do you need?',['Bookkeeping','VAT returns','TDS / e-TDS','Payroll & SSF','Income tax return support','Financial statements','Company registration / OCR','Cash-flow & reports'],1,'Choose all that apply'),ch('volume','Bills and invoices a month',['Under 50','50–200','200–500','500+']),ch('software','Software used',['Tally','Excel','Other software','Manual / none']),ch('overdue','Any filings overdue?',['No','Yes, VAT','Yes, TDS','Yes, income tax','Yes, OCR','Not sure'],1)],
+];
+const S4=()=>[ch('timing','When do you want to start?',st.location==='Nepal'?['This month','Next month','Before fiscal year-end','Just researching']:['Immediately','Within 30 days','1–3 months','Just researching']),
+ {k:'_two',html:'<div class="two">'},tx('name','Name','text'),tx('company','Company name','text'),{k:'_end',html:'</div><div class="two">'},
+ tx('email','Email','email',st.location==='Nepal'),tx('phone','Phone or WhatsApp','tel',st.location!=='Nepal','+61 …'),{k:'_end2',html:'</div>'},
+ ch('contact','Preferred contact',st.location==='Nepal'?['Call','WhatsApp','Email','Office visit']:['Email','Phone','WhatsApp','Video call']),
+ {k:'consent',html:'<label class="cons"><input type="checkbox" name="consent" value="yes"><span>I agree to Arthik Advisors contacting me about this enquiry and handling my details under the Privacy Policy.</span></label><p class="err" data-e="consent">Please tick to continue.</p>'}];
+const steps=()=>{const n=st.location==='Nepal';const b=n?NP:INT;const firm=st.role==='An accounting or bookkeeping firm';return [S1,b[0],b[1].filter(q=>!q.firm||firm),S4()]};
+const lab={location:'Based in',role:'Type',software:'Software',volume:'Monthly volume',accounts:'Accounts',payroll:'Payroll',needs:'Needs',problem:'Biggest problem',current:'Books status',files:'Client files',entity:'Entity',vat:'VAT',staff:'Employees',ssf:'SSF',overdue:'Overdue filings',timing:'Start',name:'Name',company:'Company',email:'Email',phone:'Phone',contact:'Preferred contact'};
+const draw=()=>{const s=steps();const qs=s[i];
+ $('steps').innerHTML=qs.map(q=>q.html).join('');
+ qs.forEach(q=>{const v=st[q.k];if(v==null)return;document.querySelectorAll(`[name="${q.k}"]`).forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=Array.isArray(v)?v.includes(el.value):el.value===v;else el.value=v})});
+ $('stepn').textContent=`Step ${i+1} of 4 · about 90 seconds`;$('bar').style.width=((i+1)*25)+'%';$('back').hidden=i===0;$('next').textContent=i===3?'Review and send':'Continue';};
+const read=()=>{const qs=steps()[i];let ok=true;qs.forEach(q=>{if(q.k.startsWith('_'))return;const els=[...document.querySelectorAll(`[name="${q.k}"]`)];if(!els.length)return;
+ let v;if(els[0].type==='checkbox'&&q.k!=='consent')v=els.filter(e=>e.checked).map(e=>e.value);else if(els[0].type==='radio')v=(els.find(e=>e.checked)||{}).value;else if(q.k==='consent')v=els[0].checked;else v=els[0].value.trim();
+ st[q.k]=v;const empty=v==null||v===''||v===false||(Array.isArray(v)&&!v.length);const e=document.querySelector(`[data-e="${q.k}"]`);
+ let bad=empty&&!q.opt;if(q.k==='email'&&v&&!/^\S+@\S+\.\S+$/.test(v)){bad=true;if(e)e.textContent='Please enter a valid email.'}
+ if(e)e.classList.toggle('on',bad);if(bad)ok=false});return ok};
+const summary=()=>Object.keys(lab).filter(k=>st[k]&&(!Array.isArray(st[k])||st[k].length)).map(k=>`${lab[k]}: ${Array.isArray(st[k])?st[k].join(', '):st[k]}`).join('\n');
+const done=()=>{const t='Proposal request for Arthik Advisors\n\n'+summary();
+ $('fm').innerHTML=`<div class="hd"><h2 style="font-size:clamp(24px,2.6vw,30px)">Thanks${st.name?', '+st.name.split(' ')[0].replace(/[<>&"']/g,''):''}. One last step.</h2></div><div class="bar"><i style="width:100%"></i></div><p class="mut">Send your answers to us and we will reply with a fixed-price proposal within 2 business days. Nothing has been sent yet.</p><div class="sum" id="sum"></div><div class="ctas"><a class="btn p" id="sendwa" href="#">Send on WhatsApp</a><button type="button" class="btn s" id="copy">Copy answers</button></div><p class="mut" style="font-size:14px;margin-top:14px">Prefer email? Paste your answers into an email to hello@arthikadvisors.com.</p>`;
+ $('sum').textContent=t;$('sendwa').href='https://wa.me/9779869085790?text='+encodeURIComponent(t);
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Select the text above to copy'}};
+ $('fm').scrollIntoView({block:'start'})};
+$('fm').addEventListener('submit',e=>{e.preventDefault();if(!read())return;if(i<3){i++;draw();$('fm').scrollIntoView({block:'start'})}else done()});
+$('back').onclick=()=>{read();i--;draw()};
+draw();
+// clocks
+const fmt=(z)=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());
+const tick=()=>{$('tu').textContent=fmt(undefined);$('tk').textContent=fmt('Asia/Kathmandu');
+ const p=new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'numeric',hour12:false,timeZone:'Asia/Kathmandu'}).formatToParts(new Date());const wd=p.find(x=>x.type==='weekday').value,h=+p.find(x=>x.type==='hour').value;
+ const open=wd!=='Sat'&&h>=9&&h<18;$('open').textContent=open?'Our office is open now. Expect a reply today.':'Our office is closed right now. Leave a message and we will reply next business day.'};
+tick();setInterval(tick,30000);
+}
+</script>

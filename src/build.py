@@ -1,0 +1,55 @@
+"""Wrap each page body in the shared head, header and footer."""
+import pathlib, re
+D = pathlib.Path(__file__).parent
+OUT = D.parent
+
+HEAD = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="claude:search" content="{search}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="top"><div class="wrap"><div class="l"><span>Mid Baneshwor, Kathmandu</span><span class="hide">Sunday–Friday, 9:00–18:00 NPT</span></div><div class="l"><a href="https://wa.me/9779869085790">WhatsApp +977 9869085790</a><a href="services.html#nepal" lang="ne" class="np">नेपाली</a></div></div></div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Arthik Advisors home"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1A2332"/><path d="M6 24 12 15l4 5 5-9 7 13" fill="none" stroke="#D4845A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M8 27.5h18M8 29.5h18" stroke="#F8F6F2" stroke-width=".9" opacity=".7"/></svg><span>Arthik Advisors<small>Bookkeeping · Payroll · Accounting</small></span></a>
+  <nav class="menu" aria-label="Main">{menu}</nav>
+  <a class="btn p" href="contact.html#form">Book a free call</a>
+</div></header>
+"""
+MENU = [("services.html", "Services"), ("how-we-work.html", "How we work"), ("pricing.html", "Pricing"), ("case-study.html", "Results"), ("free-tools.html", "Free tools"), ("about.html", "About"), ("contact.html", "Contact")]
+
+FOOT = """<footer><div class="wrap">
+  <div><b>Arthik Advisors</b><p style="max-width:340px">Outsourced bookkeeping, payroll and accounting for international businesses and growing Nepali companies.</p><p style="margin-top:12px">Mid Baneshwor, Ward No. 10, Kathmandu 44600, Nepal<br>+977 9869085790</p></div>
+  <div><b>International</b><a href="services.html#bookkeeping">Outsourced bookkeeping</a><a href="services.html#payroll">Payroll support</a><a href="services.html#white-label">White-label for firms</a><a href="services.html#catch-up">Catch-up bookkeeping</a></div>
+  <div><b>Nepal</b><a href="services.html#vat">VAT &amp; TDS</a><a href="services.html#ssf">Payroll &amp; SSF</a><a href="services.html#statements">Financial statements</a><a href="services.html#ocr">OCR compliance</a></div>
+  <div><b>Company</b><a href="about.html">About</a><a href="how-we-work.html">How we work</a><a href="pricing.html">Pricing</a><a href="case-study.html">Case study</a><a href="free-tools.html">Free tools</a><a href="contact.html">Contact</a></div>
+  <div class="legal"><span>© 2026 Arthik Advisors. Statutory returns, BAS lodgement and audit opinions remain with your locally licensed professional where regulations require it.</span><span><a href="privacy.html" style="display:inline">Privacy</a> · <a href="terms.html" style="display:inline">Terms</a> · <a href="engagement.html" style="display:inline">Engagement summary</a></span></div>
+</div></footer>
+<a class="fwa" href="https://wa.me/9779869085790?text={wa}" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c.3 1.8 2.6 4.3 4.6 4.8l1.1-1.1 2 .9c-.3 1.2-1.3 1.8-2.4 1.7-3-.3-6.4-3.6-6.7-6.6-.1-1.1.5-2.1 1.7-2.4l.9 2z"/></svg></a>
+<script>{{const n=document.getElementById('nav'),f=()=>n.classList.toggle('on',scrollY>8);addEventListener('scroll',f,{{passive:true}});f()}}</script>
+"""
+
+PAGES = {
+    "pricing.html": ("Pricing | Arthik Advisors", "Pricing page for an outsourced bookkeeping and payroll firm. Visitors switch between international packages in US or Australian dollars and Nepal packages in rupees, compare tiers in tables, and see add-ons, white-label plans and a pricing FAQ. Warm paper and midnight styling with terracotta buttons.", "Hi%20Arthik%20Advisors%2C%20I%27m%20on%20your%20pricing%20page"),
+    "how-we-work.html": ("How we work and security | Arthik Advisors", "Process and security page for an outsourced accounting firm. It walks through five stages from discovery call to quarterly review on a timeline, then lists quality controls, security and confidentiality standards, communication standards and the scope of what the firm does and does not do.", "Hi%20Arthik%20Advisors%2C%20I%20have%20a%20question%20about%20security"),
+    "contact.html": ("Contact | Arthik Advisors", "Contact page for an accounting and payroll firm in Kathmandu. Visitors book a call, message on WhatsApp, or work through a four-step proposal form that branches for international and Nepal businesses and ends with a summary to send. Shows office address, hours and a live clock comparing the visitor's time with Kathmandu time.", "Hi%20Arthik%20Advisors%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services"),
+    "services.html": ("Services | Arthik Advisors", "Services page for an outsourced bookkeeping, payroll and accounting firm in Kathmandu. Lists international services such as bookkeeping, reconciliations, payroll support and white-label work, and Nepal services such as VAT, TDS, payroll and SSF, each with what is included and a starting price.", "Hi%20Arthik%20Advisors%2C%20I%27m%20looking%20at%20your%20services"),
+    "case-study.html": ("Case study | Arthik Advisors", "Case study page describing how an accounting firm in Nepal runs bookkeeping, payroll, VAT, TDS and monthly reporting for an Australian company with a Nepal entity: the challenge, what was set up, and what the directors receive each month.", "Hi%20Arthik%20Advisors%2C%20I%20read%20your%20case%20study"),
+    "about.html": ("About | Arthik Advisors", "About page for a Kathmandu accounting firm, explaining the meaning of its Nepali name, its principles, its experience across Australia, the US, New Zealand, the UK, Europe and Nepal, its team roles and its office.", "Hi%20Arthik%20Advisors"),
+    "free-tools.html": ("Free tools | Arthik Advisors", "Free finance tools page with a bookkeeping health score quiz and catch-up cost estimate, a Nepal VAT and TDS estimator with filing readiness checklist, and a 13-week cash flow forecast with a bar chart and weekly table. Runs in the browser with editable sample figures.", "Hi%20Arthik%20Advisors%2C%20I%20used%20your%20free%20tools"),
+    "privacy.html": ("Privacy Policy | Arthik Advisors", "Draft privacy policy page for an accounting firm in Nepal, covering what information is collected, how client financial data is protected, international transfers, applicable privacy laws and individual rights.", "Hi%20Arthik%20Advisors"),
+    "terms.html": ("Terms of Use | Arthik Advisors", "Draft website terms of use for an accounting firm in Nepal, covering general information, free tools disclaimers, indicative prices, intellectual property, liability and governing law.", "Hi%20Arthik%20Advisors"),
+    "engagement.html": ("Engagement summary | Arthik Advisors", "Plain-English summary of how engagements work with an outsourced accounting firm: scope, client responsibilities, service standards, fixed monthly fees, confidentiality and ending an engagement.", "Hi%20Arthik%20Advisors"),
+}
+
+for name, (title, search, wa) in PAGES.items():
+    menu = "".join(f'<a href="{h}"{" aria-current=page" if h == name else ""}>{t}</a>' for h, t in MENU)
+    body = (D / "parts" / name).read_text()
+    (OUT / name).write_text(HEAD.format(title=title, search=search, menu=menu) + body + FOOT.format(wa=wa) + "</body>\n</html>\n")
+    print("built", name)

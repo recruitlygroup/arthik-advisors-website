@@ -1,0 +1,148 @@
+<style>
+.tnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}.tnav a{font-size:14.5px;font-weight:600;text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);min-height:44px;display:inline-flex;align-items:center}.tnav a:hover{border-color:var(--tcd)}
+.tool{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:32px}
+@media(max-width:900px){.tool{grid-template-columns:1fr}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,30px)}
+.out{background:var(--mid);color:var(--pap);border-radius:20px;padding:clamp(22px,3vw,32px);position:sticky;top:96px}
+@media(max-width:900px){.out{position:static}}
+.out .mut{color:var(--mid3)}.out .big{font:800 clamp(44px,5vw,64px)/1 Manrope,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0}
+.out .ledger{margin:14px 0}.out ul{margin:12px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--mid3);font-size:15px}
+.out .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #34425A;font-size:15px;font-variant-numeric:tabular-nums}.out .row span:last-child{white-space:nowrap;font-weight:600}
+.meter{height:10px;border-radius:10px;background:#34425A;overflow:hidden;margin-top:12px}.meter i{display:block;height:100%;border-radius:10px;transition:width .3s,background .3s}
+.q{margin:0 0 20px;border:0;padding:0}.q legend,.lbl{display:block;font:600 15px/1.4 Inter,sans-serif;margin:0 0 10px;padding:0}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{position:relative;cursor:pointer}.ch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ch span{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:14.5px;transition:background .15s,color .15s}
+.ch input:checked+span{background:var(--mid);border-color:var(--mid);color:var(--pap)}.ch input:focus-visible+span{outline:3px solid var(--tcd);outline-offset:2px}
+.num{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.num input,.num select{width:100%;min-height:44px;font:16px Inter,sans-serif;color:#1A2332;background:#fff;border:1px solid #D8D0C3;border-radius:8px;padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+.num small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:480px){.num{grid-template-columns:1fr}.num input{text-align:left}}
+.note{font-size:13.5px;color:var(--mut);margin-top:14px}
+.cf{width:100%;height:220px;display:block;margin-top:16px}
+.wk{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:560px}.wk th,.wk td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.wk th:first-child,.wk td:first-child{text-align:left}
+.wk td.lo{color:#A63D3D;font-weight:600}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}.more .card h3{margin:14px 0 8px}.more ul{margin:10px 0 18px;padding-left:20px;color:var(--mut);font-size:15px;display:grid;gap:4px}
+@media(max-width:760px){.more{grid-template-columns:1fr}}
+</style>
+
+<section class="phead"><div class="wrap">
+  <div class="crumb"><a href="index.html">Home</a> / Free tools</div>
+  <div class="lab">Free tools</div><h1>Free tools to sort your numbers out today.</h1>
+  <p class="lead">No sign-up needed. Your answers stay in your browser.</p>
+  <nav class="tnav" aria-label="Tools"><a href="#health">Bookkeeping Health Score</a><a href="#vat">Nepal VAT &amp; TDS Estimator</a><a href="#cash">13-Week Cash Flow Forecast</a><a href="#more">Checklists &amp; templates</a></nav>
+</div>
+<svg class="ridge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 82 L110 74 L180 60 L230 66 L300 40 L350 52 L420 26 L470 40 L540 30 L610 54 L680 44 L760 64 L840 48 L900 58 L980 34 L1040 50 L1110 42 L1180 60 L1260 52 L1340 68 L1440 62"/></svg>
+</section>
+
+<section class="band alt" id="health"><div class="wrap">
+  <div class="lab">Bookkeeping Health Score</div><h2>How healthy are your books? Find out in 2 minutes.</h2>
+  <div class="tool">
+    <form class="panel" id="hs"></form>
+    <div class="out" aria-live="polite"><span class="mut" style="font-size:14px">Your score</span><div class="big" id="hs-n">–</div><div class="meter"><i id="hs-m" style="width:0"></i></div>
+      <p id="hs-b" style="margin-top:14px;font:700 18px Manrope,sans-serif">Answer the questions to see your score.</p><ul id="hs-i"></ul><span class="ledger"></span>
+      <span class="mut" style="font-size:14px">Estimated catch-up cost</span><div id="hs-c" style="font:800 28px Manrope,sans-serif;margin-top:4px">–</div>
+      <p class="mut" style="font-size:13.5px;margin-top:8px" id="hs-t"></p>
+      <a class="btn p" style="margin-top:20px;width:100%" href="contact.html#form">Book a free file review</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="vat"><div class="wrap">
+  <div class="lab">Nepal VAT &amp; TDS Estimator <span class="np" lang="ne">· भ्याट र टीडीएस अनुमान</span></div><h2>Estimate this month's VAT and TDS, and check you are ready to file.</h2>
+  <div class="tool">
+    <form class="panel" id="vt">
+      <p class="lbl">VAT for the month (amounts excluding VAT, NPR)</p>
+      <div class="num"><label for="v-s">Taxable sales</label><input id="v-s" inputmode="decimal" value="1500000"></div>
+      <div class="num"><label for="v-p">Taxable purchases with valid VAT invoices</label><input id="v-p" inputmode="decimal" value="900000"></div>
+      <div class="num"><label for="v-r">VAT rate<small>Standard rate</small></label><input id="v-r" inputmode="decimal" value="13"></div>
+      <p class="lbl" style="margin-top:24px">Payments this month subject to TDS (NPR)</p>
+      <div id="tds"></div>
+      <p class="lbl" style="margin-top:24px">Ready to file?</p>
+      <div class="ch" id="rd"></div>
+      <p class="note">Sample amounts are filled in. TDS rates shown are common defaults and change with each year's Finance Act; edit them to match your case and confirm with a qualified tax professional. This is an estimate, not tax advice.</p>
+    </form>
+    <div class="out" aria-live="polite"><span class="mut" style="font-size:14px">Estimated VAT payable</span><div class="big" id="v-n">–</div>
+      <div id="v-rows"></div><span class="ledger"></span>
+      <span class="mut" style="font-size:14px">Readiness</span><div id="v-ready" style="font:800 28px Manrope,sans-serif;margin-top:4px">–</div><ul id="v-miss"></ul>
+      <p class="mut" style="font-size:13.5px;margin-top:14px">VAT returns and TDS deposits are generally due within 25 days after the end of each Nepali month. Confirm current dates with the Inland Revenue Department.</p>
+      <a class="btn p" style="margin-top:20px;width:100%" href="contact.html#form">Have us file it every month</a></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="cash"><div class="wrap">
+  <div class="lab">13-Week Cash Flow Forecast</div><h2>See the next quarter of cash, week by week.</h2>
+  <div class="tool">
+    <form class="panel" id="cf">
+      <div class="num"><label for="c-cur">Currency</label><select id="c-cur"><option>USD</option><option>AUD</option><option>NZD</option><option>GBP</option><option>EUR</option><option>NPR</option></select></div>
+      <div class="num"><label for="c-o">Opening bank balance</label><input id="c-o" inputmode="decimal" value="40000"></div>
+      <div class="num"><label for="c-r">Expected receipts per week</label><input id="c-r" inputmode="decimal" value="12000"></div>
+      <div class="num"><label for="c-p">Regular payments per week<small>Suppliers, rent, software</small></label><input id="c-p" inputmode="decimal" value="7500"></div>
+      <div class="num"><label for="c-w">Payroll per run</label><input id="c-w" inputmode="decimal" value="18000"></div>
+      <div class="num"><label for="c-f">Payroll frequency</label><select id="c-f"><option value="4">Monthly (every 4 weeks)</option><option value="2">Fortnightly</option><option value="1">Weekly</option></select></div>
+      <div class="num"><label for="c-t">Quarterly tax payment<small>Paid in week 6</small></label><input id="c-t" inputmode="decimal" value="9000"></div>
+      <div class="num"><label for="c-b">Minimum cash buffer</label><input id="c-b" inputmode="decimal" value="20000"></div>
+      <p class="note">Sample figures are filled in; replace them with your own.</p>
+    </form>
+    <div class="out" aria-live="polite"><span class="mut" style="font-size:14px">Lowest balance in 13 weeks</span><div class="big" id="c-low">–</div><p id="c-msg" class="mut"></p>
+      <svg class="cf" id="c-ch" role="img" aria-label="Weekly closing balance chart"></svg>
+      <a class="btn p" style="margin-top:16px;width:100%" href="contact.html#form">Have us update it weekly</a></div>
+  </div>
+  <div class="scroll" style="margin-top:24px;border:1px solid var(--line);border-radius:16px;background:var(--bg)"><table class="wk" id="c-tb"></table></div>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+  <div class="lab">Checklists and templates</div><h2>Ready-made files for your finance routine.</h2>
+  <div class="more">
+    <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Cross-Border Compliance Checklist</h3><p class="mut">A personalised checklist of monthly, quarterly and annual items for your home country and Nepal, with who is usually responsible.</p><ul><li>Australia, USA, New Zealand, UK, EU, Canada</li><li>Outsourcing, subsidiaries, contractors in Nepal</li></ul><a class="btn s" href="https://wa.me/9779869085790?text=Hi%20Arthik%20Advisors%2C%20please%20send%20me%20the%20Cross-Border%20Compliance%20Checklist">Request on WhatsApp</a></div>
+    <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Template library</h3><p class="mut">Excel and Google Sheets templates our team uses every month.</p><ul><li>Monthly management report</li><li>Bank reconciliation</li><li>Month-end close and year-end checklists</li><li>Nepal compliance calendar</li></ul><a class="btn s" href="https://wa.me/9779869085790?text=Hi%20Arthik%20Advisors%2C%20please%20send%20me%20your%20free%20templates">Request on WhatsApp</a></div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const fmt=(n,c)=>new Intl.NumberFormat('en-US',{style:c?'currency':'decimal',currency:c||undefined,maximumFractionDigits:0}).format(Math.round(n));
+// Health score
+const H=[["rec","When were your bank accounts last reconciled?",[["This month",10],["1–3 months ago",5],["Over 3 months ago",1],["Never / not sure",0]]],
+["beh","How many months behind is your bookkeeping?",[["Up to date",10,0],["1–2 months",6,2],["3–6 months",3,5],["7–12 months",1,10],["Over 12 months",0,16]]],
+["acc","How many bank, card and payment accounts?",[["1–2",10],["3–5",8],["6–10",6],["10+",4]]],
+["vol","Roughly how many transactions a month?",[["Under 100",10,1],["100–300",10,1.8],["300–750",10,3.2],["750+",10,6]]],
+["sus","Is there an uncategorised or suspense balance?",[["No",10],["Yes",2],["Don't know",3]]],
+["pay","Do Stripe, PayPal or Shopify payouts match your bank deposits?",[["Yes",10],["No",2],["Don't use them",10],["Don't know",3]]],
+["bs","Does your balance sheet show unexplained balances?",[["No",10],["Yes",2],["Don't know",3]]],
+["pl","Do you get a monthly P&L you trust?",[["Yes",10],["Sometimes",5],["No",0]]],
+["tax","Are GST, VAT or sales tax figures reconciled before lodgement?",[["Always",10],["Sometimes",5],["No / not sure",0]]],
+["sw","Which software do you use?",[["Xero",10],["QuickBooks Online",10],["MYOB",10],["Other software",8],["Spreadsheets",3]]]];
+const tips={rec:"Reconcile every bank and card account to its statement monthly.",beh:"Clear the bookkeeping backlog before the next tax deadline.",sus:"Clear the uncategorised and suspense balances.",pay:"Set up payout clearing accounts so gross sales, fees and refunds show properly.",bs:"Support every balance sheet account with a reconciliation schedule.",pl:"Close the books monthly so the P&L can be trusted.",tax:"Reconcile tax accounts before every return.",sw:"Move from spreadsheets to cloud accounting software.",acc:"Consolidate accounts you no longer need."};
+$('hs').innerHTML=H.map(([k,q,o])=>`<fieldset class="q"><legend>${q}</legend><div class="ch">${o.map((x,j)=>`<label><input type="radio" name="${k}" value="${j}"><span>${x[0]}</span></label>`).join('')}</div></fieldset>`).join('');
+const hs=()=>{let s=0,n=0,months=0,mult=1;const weak=[];H.forEach(([k,,o])=>{const el=document.querySelector(`[name=${k}]:checked`);if(!el)return;const x=o[+el.value];n++;s+=x[1];if(k==='beh')months=x[2];if(k==='vol')mult=x[2];if(x[1]<=5&&tips[k])weak.push([x[1],tips[k]])});
+ if(!n){return}const score=Math.round(s/(n*10)*100);$('hs-n').textContent=score;const col=score>=75?'#5C7A7A':score>=50?'#D4845A':'#C46B4A';$('hs-m').style.width=score+'%';$('hs-m').style.background=col;
+ $('hs-b').textContent=(n<H.length?`So far (${n} of ${H.length} answered): `:'')+(score>=75?'Healthy':score>=50?'Needs attention':'At risk');
+ $('hs-i').innerHTML=weak.sort((a,b)=>a[0]-b[0]).slice(0,3).map(w=>`<li>${w[1]}</li>`).join('');
+ if(months){const lo=Math.round(months*59*mult/10)*10,hi=Math.round(months*59*mult*1.7/10)*10;$('hs-c').textContent=`US$${fmt(lo)}–US$${fmt(hi)}`;$('hs-t').textContent=`About ${Math.max(1,Math.ceil(months*mult/4))}–${Math.max(2,Math.ceil(months*mult/2.5))} weeks. A rough guide from our catch-up rates; a free file review gives a fixed price.`}else{$('hs-c').textContent='No backlog';$('hs-t').textContent='Your books are current. Keep them that way with a monthly package.'}};
+$('hs').addEventListener('change',hs);
+// VAT & TDS
+const T=[["Salary","Use the salary TDS slabs",0,true],["Rent paid to individuals",10],["Service fees to VAT-registered suppliers",1.5],["Service fees to non-VAT suppliers",15],["Contract payments over NPR 50,000",1.5],["Interest paid",15],["Commission",15]];
+$('tds').innerHTML=T.map(([l,h,r,sal],j)=>`<div class="num"><label for="t-${j}">${l}<small>${sal?h:'TDS rate %: <input aria-label="TDS rate for '+l+'" id="tr-'+j+'" inputmode="decimal" value="'+h+'" style="width:64px;min-height:32px;display:inline-block;margin-left:4px;padding:2px 6px">'}</small></label><input id="t-${j}" inputmode="decimal" value="${[600000,80000,120000,0,0,0,0][j]}"></div>`).join('')+`<div class="num"><label for="t-sal">TDS on salary (from your payroll)</label><input id="t-sal" inputmode="decimal" value="45000"></div>`;
+const R=["Sales and purchase books up to date","All purchases have VAT invoices with supplier PAN","TDS deducted at the time of payment","Bank accounts reconciled","Previous returns filed","SSF contributions deposited"];
+$('rd').innerHTML=R.map((r,j)=>`<label><input type="checkbox" value="${j}"><span>${r}</span></label>`).join('');
+const vt=()=>{const s=num($('v-s').value),p=num($('v-p').value),r=num($('v-r').value)/100;const out=s*r,inp=p*r,net=out-inp;
+ $('v-n').textContent=net>=0?'NPR '+fmt(net):'NPR 0';
+ let tds=num($('t-sal').value);const rows=[["Output VAT",out],["Input VAT",inp]];if(net<0)rows.push(["VAT credit carried forward",-net]);
+ T.forEach(([l,h,,sal],j)=>{if(sal)return;const a=num($('t-'+j).value)*num($('tr-'+j).value)/100;if(a)tds+=a});rows.push(["Estimated TDS to deposit",tds]);
+ $('v-rows').innerHTML=rows.map(([l,v])=>`<div class="row"><span>${l}</span><span>NPR ${fmt(v)}</span></div>`).join('');
+ const c=[...$('rd').querySelectorAll('input')];const k=c.filter(x=>x.checked).length;$('v-ready').textContent=Math.round(k/R.length*100)+'%';
+ $('v-miss').innerHTML=c.filter(x=>!x.checked).map(x=>`<li>${R[+x.value]}</li>`).join('')};
+$('vt').addEventListener('input',vt);$('vt').addEventListener('change',vt);vt();
+// Cash flow
+const cf=()=>{const cur=$('c-cur').value,o=num($('c-o').value),rc=num($('c-r').value),py=num($('c-p').value),w=num($('c-w').value),fq=+$('c-f').value,tx=num($('c-t').value),bf=num($('c-b').value);
+ let bal=o;const W=[];for(let i=1;i<=13;i++){const pr=(i%fq===0)?w:0,t=i===6?tx:0;const open=bal;bal=open+rc-py-pr-t;W.push({i,open,rc,py,pr,t,bal})}
+ const low=W.reduce((a,b)=>b.bal<a.bal?b:a);$('c-low').textContent=fmt(low.bal,cur);
+ const under=W.filter(x=>x.bal<bf);$('c-msg').textContent=under.length?`Below your buffer in ${under.length} week${under.length>1?'s':''}, first in week ${under[0].i}.`:`Stays above your ${fmt(bf,cur)} buffer all quarter.`;
+ $('c-tb').innerHTML=`<thead><tr><th>Week</th><th>Opening</th><th>Receipts</th><th>Payments</th><th>Payroll</th><th>Tax</th><th>Closing</th></tr></thead><tbody>`+W.map(x=>`<tr><td>Week ${x.i}</td><td>${fmt(x.open)}</td><td>${fmt(x.rc)}</td><td>${fmt(x.py)}</td><td>${x.pr?fmt(x.pr):'–'}</td><td>${x.t?fmt(x.t):'–'}</td><td class="${x.bal<bf?'lo':''}">${fmt(x.bal)}</td></tr>`).join('')+'</tbody>';
+ const s=$('c-ch'),Wd=s.clientWidth||400,Hh=s.clientHeight||220,pad=8;const vals=W.map(x=>x.bal).concat([bf,o]);const mx=Math.max(...vals),mn=Math.min(0,...vals);const y=v=>pad+(Hh-2*pad)*(1-(v-mn)/((mx-mn)||1));const bw=(Wd-2*pad)/13;
+ s.setAttribute('viewBox',`0 0 ${Wd} ${Hh}`);
+ s.innerHTML=W.map((x,j)=>`<rect x="${pad+j*bw+bw*.18}" y="${Math.min(y(x.bal),y(0))}" width="${bw*.64}" height="${Math.max(1,Math.abs(y(0)-y(x.bal)))}" rx="3" fill="${x.bal<bf?'#C46B4A':'#5C7A7A'}"/>`).join('')+`<line x1="${pad}" x2="${Wd-pad}" y1="${y(bf)}" y2="${y(bf)}" stroke="#D4845A" stroke-dasharray="4 4"/><text x="${Wd-pad}" y="${y(bf)-6}" fill="#A9B1BD" font-size="12" text-anchor="end">Buffer</text>`+(mn<0?`<line x1="${pad}" x2="${Wd-pad}" y1="${y(0)}" y2="${y(0)}" stroke="#A9B1BD"/>`:'')};
+$('cf').addEventListener('input',cf);$('cf').addEventListener('change',cf);const ro=new ResizeObserver(cf);ro.observe($('c-ch'));cf();
+}
+</script>
