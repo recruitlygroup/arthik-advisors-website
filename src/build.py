@@ -8,8 +8,7 @@ OUT.mkdir(exist_ok=True)
 (OUT / "assets").mkdir(exist_ok=True)
 for f in ("index.html", "site.css"):
     shutil.copy(D / "static" / f, OUT / f)
-for f in (D / "static" / "assets").iterdir():
-    shutil.copy(f, OUT / "assets" / f.name)
+shutil.copytree(D / "static" / "assets", OUT / "assets", dirs_exist_ok=True)
 
 HEAD = """<!DOCTYPE html>
 <html lang="en">
@@ -75,6 +74,18 @@ PAGES = {
 for name, (title, search, wa) in PAGES.items():
     menu = "".join(f'<a href="{h}"{" aria-current=page" if h == name else ""}>{t}</a>' for h, t in MENU)
     body = (D / "parts" / name).read_text()
+    if "<!--TEAM-->" in body:
+        import html as _h
+        team = json.loads((D / "team.json").read_text())["members"]
+        def card(m):
+            ok = m.get("verified") and m.get("name")
+            img = f'<img src="assets/team/{_h.escape(m["photo"])}" alt="{_h.escape(m["name"])}" width="600" height="600" loading="lazy" style="width:100%;height:100%;object-fit:cover">' if ok and m.get("photo") else '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>'
+            who = (f'<h3>{_h.escape(m["name"])}</h3><p style="font-weight:600;color:var(--ink);margin-top:2px">{_h.escape(m["role"])}</p>' + (f'<p>{_h.escape(m["qualifications"])}</p>' if m.get("qualifications") else "")) if ok else f'<h3>{_h.escape(m["role"])}</h3>'
+            li = f'<a class="btn g" href="{_h.escape(m["linkedin"])}" rel="noopener" style="margin-top:8px">LinkedIn</a>' if ok and m.get("linkedin") else ""
+            return f'<div class="tm"><div class="ph">{img}</div><div>{who}<p>{_h.escape(m["summary"])}</p>{li}</div></div>'
+        pending = any(not (m.get("verified") and m.get("name")) for m in team)
+        note = '<p class="mut" style="margin-top:12px">Named profiles are published once each person\'s details and qualifications have been confirmed.</p>' if pending else ""
+        body = body.replace("<!--TEAM-->", note + '<div class="team">' + "".join(card(m) for m in team) + "</div>")
     (OUT / name).write_text(HEAD.format(title=title, desc=DESC[name], search=search, extra="", menu=menu) + body + FOOT.format(wa=wa) + "</body>\n</html>\n")
     print("built", name)
 

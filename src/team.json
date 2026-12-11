@@ -1,0 +1,10 @@
+{
+  "_comment": "Team profiles for the About page. A profile shows the person's name, photo and qualifications only when \"verified\" is true. Only list qualifications and memberships that have been checked, and CA or ACCA designations only where their use on this website is permitted. Photos go in static/assets/team/ as square JPG or WebP, around 600x600.",
+  "members": [
+    { "role": "Founder & Managing Director", "summary": "Leads client relationships and the quality review of every close.", "name": "", "qualifications": "", "photo": "", "linkedin": "", "verified": false },
+    { "role": "Head of International Bookkeeping", "summary": "Runs bookkeeping, reconciliations and reporting for overseas clients.", "name": "", "qualifications": "", "photo": "", "linkedin": "", "verified": false },
+    { "role": "Nepal Tax & Compliance Lead", "summary": "Leads VAT, TDS, SSF and payroll for Nepal clients.", "name": "", "qualifications": "", "photo": "", "linkedin": "", "verified": false },
+    { "role": "Senior Accountant", "summary": "Prepares and reviews monthly closes.", "name": "", "qualifications": "", "photo": "", "linkedin": "", "verified": false },
+    { "role": "Operations & Quality Lead", "summary": "Owns the close checklists, error log and security standards.", "name": "", "qualifications": "", "photo": "", "linkedin": "", "verified": false }
+  ]
+}

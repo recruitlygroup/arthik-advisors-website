@@ -22,4 +22,4 @@
 [aria-invalid=true]{border-color:#A63D3D!important;box-shadow:0 0 0 1px #A63D3D}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .btn[aria-busy=true]{opacity:.7;cursor:progress}
-@media print{.nav,.top,.fwa,.consent,footer{display:none!important}}
+@media print{.nav,.top,.fwa,.consent,footer{display:none!important}body.printsec section{display:none!important}body.printsec section.printing{display:block!important}body.printsec .out{background:#fff!important;color:#1A2332!important}}
