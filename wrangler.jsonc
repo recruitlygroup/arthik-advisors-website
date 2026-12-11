@@ -18,9 +18,9 @@
     // Where internal lead notifications go, and the verified sender address (Resend). Leave empty until set up.
     "NOTIFY_TO": "",
     "MAIL_FROM": ""
-  }
-  // To store leads in Cloudflare KV, create a namespace and uncomment:
-  // "kv_namespaces": [{ "binding": "LEADS", "id": "<your-namespace-id>" }]
+  },
+  // Enquiries, duplicate checks and rate limits are stored here. The binding name must stay LEADS.
+  "kv_namespaces": [{ "binding": "LEADS", "id": "c84e51fb9f3d4bb4abe856184e4d0b57" }]
   //
   // Secrets are set with `npx wrangler secret put <NAME>`, never in this file:
   //   CRM_WEBHOOK_URL, CRM_WEBHOOK_TOKEN, RESEND_API_KEY, TURNSTILE_SECRET
