@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://recruitlygroup.github.io/arthik-advisors-website/sitemap.xml

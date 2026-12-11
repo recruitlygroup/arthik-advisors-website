@@ -5,9 +5,11 @@ from content_int import PAGES as P_INT
 from content_np import PAGES as P_NP
 from content_geo import PAGES as P_GEO
 from content_sw import PAGES as P_SW
+from content_ind import PAGES as P_IND
 from hubs import HUBS
+import blog
 
-ALL = P_INT + P_NP + P_GEO + P_SW
+ALL = P_INT + P_NP + P_GEO + P_SW + P_IND
 BY = {p["slug"]: p for p in ALL}
 e = html.escape
 TICK = '<svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>'
@@ -128,8 +130,11 @@ def build(HEAD, MENU, FOOT, OUT):
         assert len(p["title"]) <= 70, (p["slug"], len(p["title"]))
     pages = [(p["slug"] + ".html", p["title"], p["meta"], p.get("search") or f"Service page from Arthik Advisors, an accounting firm in Kathmandu, about {p['short'].lower()}. It explains who the service is for, what is included, how onboarding works and the starting price, and answers common questions. Warm paper and midnight styling with terracotta buttons.", ld(p), body(p), p["short"]) for p in ALL]
     pages += [(h["slug"] + ".html", h["title"], h["meta"], h["search"], "", h["body"](BY), h["short"]) for h in HUBS]
+    pages += blog.pages(BY)
     for name, title, meta, search, extra, b, short in pages:
-        menu = "".join(f'<a href="{h}"{" aria-current=page" if h == "services.html" else ""}>{t}</a>' for h, t in MENU)
+        cur = "" if name.startswith("blog") else "services.html"
+        menu = "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in MENU)
         wa = urllib.parse.quote(f"Hi Arthik Advisors, I'm on your {short} page")
         (OUT / name).write_text(HEAD.format(title=e(title), desc=e(meta), search=e(search), extra=extra, menu=menu) + b + FOOT.format(wa=wa) + "</body>\n</html>\n")
-    print("built", len(pages), "long-tail and hub pages")
+    print("built", len(pages), "long-tail, hub and blog pages")
+    return [n for n, *_ in pages]

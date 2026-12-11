@@ -8,6 +8,9 @@ INT_SERVICES = ["outsourced-bookkeeping", "reconciliations", "accounts-payable",
                 "management-reporting", "payroll-support", "bas-gst-vat-preparation-support", "white-label-accounting-support", "catch-up-bookkeeping", "dedicated-bookkeeper"]
 COUNTRIES = ["australia", "usa", "new-zealand", "uk", "europe", "ireland", "germany", "canada"]
 SOFTWARE = ["xero-bookkeeping", "quickbooks-online-bookkeeping", "myob-bookkeeping", "netsuite-accounting-support", "sage-bookkeeping", "dext-hubdoc", "accounting-software-migration"]
+INDUSTRIES = ["ecommerce-bookkeeping", "saas-startup-bookkeeping", "agency-consultancy-bookkeeping", "construction-trades-bookkeeping", "hospitality-bookkeeping", "property-investor-bookkeeping", "healthcare-clinic-bookkeeping"]
+NP_IND = ["ngo-ingo-accounting-nepal", "import-export-accounting-nepal", "it-bpo-accounting-nepal"]
+NP_LOC = ["accounting-services-lalitpur", "accounting-services-bhaktapur", "accounting-services-pokhara"]
 NP_SERVICES = ["nepal-bookkeeping-kathmandu", "nepal-vat-services", "nepal-tds-services", "nepal-payroll-ssf", "nepal-income-tax-support",
                "nepal-financial-statements", "nepal-company-registration-ocr", "nepal-cash-flow-forecasting", "nepal-foreign-owned-companies", "tally-nepal"]
 
@@ -45,7 +48,12 @@ def int_body(BY):
   <div class="hubgrid">{cards(BY, SOFTWARE)}</div>
 </div></section>
 
-<section class="band"><div class="wrap two-col">
+<section class="band"><div class="wrap">
+  <div class="lab">Industries</div><h2>Bookkeeping that knows your business.</h2>
+  <div class="hubgrid">{cards(BY, INDUSTRIES)}</div>
+</div></section>
+
+<section class="band alt"><div class="wrap two-col">
   <div><div class="lab">Why clients choose us</div><h2>The care of a local firm. The price of an offshore one.</h2></div>
   <div><ul class="who" style="margin-top:0">
     <li><span class="i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg></span><span>Already trusted by an Australian company for its accounting and payroll</span></li>
@@ -77,12 +85,18 @@ def np_body(BY):
   <div class="hubgrid">{cards(BY, NP_SERVICES)}</div>
 </div></section>
 
-<section class="band"><div class="wrap two-col">
+<section class="band"><div class="wrap">
+  <div class="lab">Industries and locations</div><h2>For every kind of Nepali business, across the country.</h2>
+  <div class="hubgrid">{cards(BY, NP_IND)}</div>
+  <div class="chips">{"".join(f'<a href="{s}.html">{e(BY[s]["short"].replace("Accounting services in ", ""))}</a>' for s in NP_LOC)}<a href="nepal-bookkeeping-kathmandu.html">Kathmandu</a></div>
+</div></section>
+
+<section class="band alt"><div class="wrap two-col">
   <div><div class="lab">Packages</div><h2>From NPR 7,500 a month.</h2><p class="mut" style="margin-top:14px">Prices exclude VAT. Startup, SME, Growth and foreign-owned company packages, plus one-off services.</p><a class="btn s" href="pricing.html#nepal" style="margin-top:20px">Compare Nepal packages</a></div>
   <div class="proofcard"><b style="font-family:Manrope,sans-serif">Trusted by an Australian company</b><p>We run bookkeeping, payroll and SSF, VAT and TDS, and monthly reporting for an Australian company's Nepal operations. Local businesses get the same process and the same standards.</p><a class="btn g" href="case-study.html" style="margin-top:10px;color:#D4845A">Read the case study</a></div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <div class="lab">Free tool</div><h2>Estimate this month's VAT and TDS.</h2>
   <p class="mut" style="margin-top:12px;max-width:640px">Our free estimator works out VAT payable and TDS to deposit, and checks whether you are ready to file.</p>
   <a class="btn p" href="free-tools.html#vat" style="margin-top:20px">Use the free estimator</a>

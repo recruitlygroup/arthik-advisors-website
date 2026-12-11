@@ -29,7 +29,7 @@ FOOT = """<footer><div class="wrap">
   <div><b>Arthik Advisors</b><p style="max-width:340px">Outsourced bookkeeping, payroll and accounting for international businesses and growing Nepali companies.</p><p style="margin-top:12px">Mid Baneshwor, Ward No. 10, Kathmandu 44600, Nepal<br>+977 9869085790</p></div>
   <div><b>International</b><a href="international.html">International businesses</a><a href="outsourced-bookkeeping.html">Outsourced bookkeeping</a><a href="payroll-support.html">Payroll support</a><a href="white-label-accounting-support.html">White-label for firms</a><a href="catch-up-bookkeeping.html">Catch-up bookkeeping</a><a href="australia.html">Australia</a><a href="usa.html">USA</a><a href="xero-bookkeeping.html">Xero bookkeeping</a></div>
   <div><b>Nepal</b><a href="nepal.html">Nepal businesses</a><a href="nepal-vat-services.html">VAT services</a><a href="nepal-tds-services.html">TDS &amp; e-TDS</a><a href="nepal-payroll-ssf.html">Payroll &amp; SSF</a><a href="nepal-financial-statements.html">Financial statements</a><a href="nepal-company-registration-ocr.html">OCR compliance</a><a href="nepal-foreign-owned-companies.html">Foreign-owned companies</a></div>
-  <div><b>Company</b><a href="about.html">About</a><a href="how-we-work.html">How we work</a><a href="pricing.html">Pricing</a><a href="case-study.html">Case study</a><a href="free-tools.html">Free tools</a><a href="contact.html">Contact</a></div>
+  <div><b>Company</b><a href="about.html">About</a><a href="how-we-work.html">How we work</a><a href="pricing.html">Pricing</a><a href="case-study.html">Case study</a><a href="free-tools.html">Free tools</a><a href="blog.html">Insights</a><a href="contact.html">Contact</a></div>
   <div class="legal"><span>© 2026 Arthik Advisors. Statutory returns, BAS lodgement and audit opinions remain with your locally licensed professional where regulations require it.</span><span><a href="privacy.html" style="display:inline">Privacy</a> · <a href="terms.html" style="display:inline">Terms</a> · <a href="engagement.html" style="display:inline">Engagement summary</a></span></div>
 </div></footer>
 <a class="fwa" href="https://wa.me/9779869085790?text={wa}" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c.3 1.8 2.6 4.3 4.6 4.8l1.1-1.1 2 .9c-.3 1.2-1.3 1.8-2.4 1.7-3-.3-6.4-3.6-6.7-6.6-.1-1.1.5-2.1 1.7-2.4l.9 2z"/></svg></a>
@@ -46,10 +46,12 @@ DESC = {
     "free-tools.html": "Free bookkeeping health score, Nepal VAT & TDS estimator and 13-week cash flow forecast. No sign-up needed.",
     "privacy.html": "How Arthik Advisors collects, uses and protects personal and client financial information.",
     "terms.html": "Terms of use for the Arthik Advisors website and free tools.",
+    "404.html": "The page you were looking for could not be found.",
     "engagement.html": "A plain-English summary of how engagements with Arthik Advisors work: scope, responsibilities, fees and notice.",
 }
 
 PAGES = {
+    "404.html": ("Page not found | Arthik Advisors", "Page-not-found screen for an accounting firm website, with links to the main pages and WhatsApp.", "Hi%20Arthik%20Advisors"),
     "pricing.html": ("Pricing | Arthik Advisors", "Pricing page for an outsourced bookkeeping and payroll firm. Visitors switch between international packages in US or Australian dollars and Nepal packages in rupees, compare tiers in tables, and see add-ons, white-label plans and a pricing FAQ. Warm paper and midnight styling with terracotta buttons.", "Hi%20Arthik%20Advisors%2C%20I%27m%20on%20your%20pricing%20page"),
     "how-we-work.html": ("How we work and security | Arthik Advisors", "Process and security page for an outsourced accounting firm. It walks through five stages from discovery call to quarterly review on a timeline, then lists quality controls, security and confidentiality standards, communication standards and the scope of what the firm does and does not do.", "Hi%20Arthik%20Advisors%2C%20I%20have%20a%20question%20about%20security"),
     "contact.html": ("Contact | Arthik Advisors", "Contact page for an accounting and payroll firm in Kathmandu. Visitors book a call, message on WhatsApp, or work through a four-step proposal form that branches for international and Nepal businesses and ends with a summary to send. Shows office address, hours and a live clock comparing the visitor's time with Kathmandu time.", "Hi%20Arthik%20Advisors%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services"),
@@ -71,4 +73,25 @@ for name, (title, search, wa) in PAGES.items():
 import sys
 sys.path.insert(0, str(D))
 import longtail
-longtail.build(HEAD, MENU, FOOT, OUT)
+built = longtail.build(HEAD, MENU, FOOT, OUT)
+
+# Site URL for sitemap.xml and robots.txt. Change to https://arthikadvisors.com/ when the custom domain is live.
+BASE = "https://recruitlygroup.github.io/arthik-advisors-website/"
+# Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". Leave empty to add no tracking.
+GA_ID = ""
+GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");'
+      'document.addEventListener("click",e=>{const a=e.target.closest("a[href*=\'wa.me\']");if(a)gtag("event","whatsapp_click",{page:location.pathname})});</script>') if GA_ID else ""
+import re as _re, datetime as _dt
+names = ["index.html"] + list(PAGES) + built
+for n in set(names):
+    f = OUT / n
+    t = f.read_text()
+    t = _re.sub(r"<!--analytics-->.*?<!--/analytics-->", "", t, flags=_re.S)
+    if GA:
+        t = t.replace("</head>", f"<!--analytics-->{GA}<!--/analytics-->\n</head>", 1)
+    f.write_text(t)
+today = _dt.date.today().isoformat()
+urls = "".join(f"<url><loc>{BASE}{'' if n == 'index.html' else n}</loc><lastmod>{today}</lastmod></url>" for n in sorted(set(names)) if n not in ("404.html",))
+(OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+print("sitemap:", len(set(names)), "urls")

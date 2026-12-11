@@ -21,15 +21,19 @@
 .cf{width:100%;height:220px;display:block;margin-top:16px}
 .wk{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:560px}.wk th,.wk td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.wk th:first-child,.wk td:first-child{text-align:left}
 .wk td.lo{color:#A63D3D;font-weight:600}
-.more{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}.more .card h3{margin:14px 0 8px}.more ul{margin:10px 0 18px;padding-left:20px;color:var(--mut);font-size:15px;display:grid;gap:4px}
-@media(max-width:760px){.more{grid-template-columns:1fr}}
+.more{display:grid;grid-template-columns:minmax(0,560px);gap:14px;margin-top:32px}.more .card h3{margin:14px 0 8px}.more ul{margin:10px 0 18px;padding-left:20px;color:var(--mut);font-size:15px;display:grid;gap:4px}
+@media print{body *{visibility:hidden}#i-doc,#i-doc *{visibility:visible}#i-doc{position:absolute;left:0;top:0;width:100%;border:0}}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 70px 110px 36px;gap:8px;margin-bottom:8px}.it input{min-height:44px;font:16px Inter,sans-serif;border:1px solid #D8D0C3;border-radius:8px;padding:6px 10px;background:#fff;color:#1A2332;width:100%}.it button{border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer}
+@media(max-width:480px){.it{grid-template-columns:1fr 60px 90px 30px}}
+.doc h3{font:800 24px Manrope,sans-serif}.doc table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;font-variant-numeric:tabular-nums}.doc th,.doc td{padding:8px 6px;border-bottom:1px solid #E7E1D7;text-align:right}.doc th:first-child,.doc td:first-child{text-align:left}.doc .tot td{font-weight:700;border-bottom:3px double #C46B4A}
+.cl2{list-style:none;padding:0;margin:0;display:grid;gap:6px}.cl2 li{font-size:14.5px;color:var(--pap);display:flex;gap:10px}.cl2 li::before{content:"";flex:none;width:12px;height:12px;border-radius:3px;border:1.5px solid #D4845A;margin-top:5px}.cl2 small{color:var(--mid3)}.cl2h{font:700 15px Manrope,sans-serif;color:#D4845A;margin:14px 0 6px}
 </style>
 
 <section class="phead"><div class="wrap">
   <div class="crumb"><a href="index.html">Home</a> / Free tools</div>
   <div class="lab">Free tools</div><h1>Free tools to sort your numbers out today.</h1>
   <p class="lead">No sign-up needed. Your answers stay in your browser.</p>
-  <nav class="tnav" aria-label="Tools"><a href="#health">Bookkeeping Health Score</a><a href="#vat">Nepal VAT &amp; TDS Estimator</a><a href="#cash">13-Week Cash Flow Forecast</a><a href="#more">Checklists &amp; templates</a></nav>
+  <nav class="tnav" aria-label="Tools"><a href="#health">Bookkeeping Health Score</a><a href="#vat">Nepal VAT &amp; TDS Estimator</a><a href="#cash">13-Week Cash Flow Forecast</a><a href="#savings">Outsourcing Savings Calculator</a><a href="#invoice">Invoice Generator</a><a href="#checklist">Cross-Border Checklist</a><a href="#calendar">Nepal Compliance Calendar</a><a href="#more">Templates</a></nav>
 </div>
 <svg class="ridge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 82 L110 74 L180 60 L230 66 L300 40 L350 52 L420 26 L470 40 L540 30 L610 54 L680 44 L760 64 L840 48 L900 58 L980 34 L1040 50 L1110 42 L1180 60 L1260 52 L1340 68 L1440 62"/></svg>
 </section>
@@ -89,12 +93,67 @@
   <div class="scroll" style="margin-top:24px;border:1px solid var(--line);border-radius:16px;background:var(--bg)"><table class="wk" id="c-tb"></table></div>
 </div></section>
 
-<section class="band" id="more"><div class="wrap">
-  <div class="lab">Checklists and templates</div><h2>Ready-made files for your finance routine.</h2>
-  <div class="more">
-    <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Cross-Border Compliance Checklist</h3><p class="mut">A personalised checklist of monthly, quarterly and annual items for your home country and Nepal, with who is usually responsible.</p><ul><li>Australia, USA, New Zealand, UK, EU, Canada</li><li>Outsourcing, subsidiaries, contractors in Nepal</li></ul><a class="btn s" href="https://wa.me/9779869085790?text=Hi%20Arthik%20Advisors%2C%20please%20send%20me%20the%20Cross-Border%20Compliance%20Checklist">Request on WhatsApp</a></div>
-    <div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Template library</h3><p class="mut">Excel and Google Sheets templates our team uses every month.</p><ul><li>Monthly management report</li><li>Bank reconciliation</li><li>Month-end close and year-end checklists</li><li>Nepal compliance calendar</li></ul><a class="btn s" href="https://wa.me/9779869085790?text=Hi%20Arthik%20Advisors%2C%20please%20send%20me%20your%20free%20templates">Request on WhatsApp</a></div>
+<section class="band" id="savings"><div class="wrap">
+  <div class="lab">Outsourcing Savings Calculator</div><h2>What would outsourcing save you each year?</h2>
+  <div class="tool">
+    <form class="panel" id="sv">
+      <div class="num"><label for="s-cur">Currency</label><select id="s-cur"><option value="usd">USD</option><option value="aud">AUD</option></select></div>
+      <div class="num"><label for="s-mode">Compare with</label><select id="s-mode"><option value="staff">An in-house bookkeeper</option><option value="fee">My current provider</option></select></div>
+      <div id="s-staff"><div class="num"><label for="s-sal">Annual salary<small>Only the share of salary spent on bookkeeping, e.g. a third of a full-time role</small></label><input id="s-sal" inputmode="decimal" value="20000"></div>
+      <div class="num"><label for="s-on">On-costs %<small>Super or benefits, payroll tax, insurance, leave cover, equipment</small></label><input id="s-on" inputmode="decimal" value="25"></div></div>
+      <div id="s-fee" hidden><div class="num"><label for="s-cf">Current monthly fee</label><input id="s-cf" inputmode="decimal" value="900"></div></div>
+      <div class="num"><label for="s-tx">Transactions a month</label><select id="s-tx"><option value="0">Under 100</option><option value="1" selected>100–300</option><option value="2">300–750</option><option value="3">More than 750 (dedicated)</option></select></div>
+      <p class="note">Sample figures are filled in. Our prices are the indicative packages on our pricing page; your proposal confirms the final fee.</p>
+    </form>
+    <div class="out" aria-live="polite"><span class="mut" style="font-size:14px">Estimated annual saving</span><div class="big" id="s-n">–</div><div id="s-rows"></div>
+      <p class="mut" style="font-size:13.5px;margin-top:14px">Recruitment, training and the cost of re-hiring are not included, so the real saving is often higher.</p>
+      <a class="btn p" style="margin-top:20px;width:100%" href="contact.html#form">Get a fixed-price proposal</a></div>
   </div>
+</div></section>
+
+<section class="band alt" id="invoice"><div class="wrap">
+  <div class="lab">Invoice &amp; Receipt Generator</div><h2>Make a clean invoice or receipt in a minute.</h2>
+  <div class="tool">
+    <form class="panel" id="iv">
+      <div class="num"><label for="i-type">Document</label><select id="i-type"><option>Tax invoice</option><option>Invoice</option><option>Receipt</option></select></div>
+      <div class="num"><label for="i-from">Your business name</label><input id="i-from" style="text-align:left" value="Your Business Pvt. Ltd."></div>
+      <div class="num"><label for="i-fromid">Your tax number<small>PAN, ABN, VAT or EIN</small></label><input id="i-fromid" style="text-align:left" value=""></div>
+      <div class="num"><label for="i-to">Customer</label><input id="i-to" style="text-align:left" value="Customer name"></div>
+      <div class="num"><label for="i-no">Number</label><input id="i-no" style="text-align:left" value="INV-0001"></div>
+      <div class="num"><label for="i-date">Date</label><input id="i-date" type="date" style="text-align:left"></div>
+      <div class="num"><label for="i-cur">Currency</label><select id="i-cur"><option>NPR</option><option>USD</option><option>AUD</option><option>NZD</option><option>GBP</option><option>EUR</option></select></div>
+      <div class="num"><label for="i-tax">Tax</label><select id="i-tax"><option value="13">VAT 13% (Nepal)</option><option value="10">GST 10% (Australia)</option><option value="15">GST 15% (New Zealand)</option><option value="20">VAT 20% (UK)</option><option value="0">No tax</option></select></div>
+      <p class="lbl" style="margin-top:20px">Items</p><div id="i-items"></div>
+      <button type="button" class="btn s" id="i-add" style="margin-top:12px">Add item</button>
+      <p class="note">Formal tax invoices must meet your tax authority's rules, for example IRD requirements in Nepal. Check the required details before issuing.</p>
+    </form>
+    <div><div class="panel" id="i-doc" style="background:#fff;color:#1A2332;border-color:#E7E1D7"></div>
+      <div class="ctas" style="margin-top:14px"><button type="button" class="btn p" id="i-print">Print or save as PDF</button><button type="button" class="btn s" id="i-copy">Copy as text</button></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="checklist"><div class="wrap">
+  <div class="lab">Cross-Border Compliance Checklist</div><h2>Your checklist for working across borders.</h2>
+  <div class="tool">
+    <form class="panel" id="cb">
+      <div class="num"><label for="b-home">Home country</label><select id="b-home"><option value="au">Australia</option><option value="us">USA</option><option value="nz">New Zealand</option><option value="uk">United Kingdom</option><option value="eu">EU country</option><option value="ca">Canada</option></select></div>
+      <fieldset class="q" style="margin-top:16px"><legend>Your situation</legend><div class="ch" id="b-sit"></div></fieldset>
+      <p class="note">General checklist only. Confirm every item with a licensed adviser in each country.</p>
+    </form>
+    <div class="out" aria-live="polite"><span class="mut" style="font-size:14px">Your checklist</span><div id="b-out" style="margin-top:10px"></div>
+      <div class="ctas" style="margin-top:18px"><button type="button" class="btn p" id="b-copy">Copy checklist</button><a class="btn s" href="contact.html#form">Talk it through</a></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="calendar"><div class="wrap">
+  <div class="lab">Nepal Compliance Calendar <span class="np" lang="ne">· अनुपालन पात्रो</span></div><h2>The recurring deadlines across Nepal's fiscal year.</h2>
+  <p class="mut" style="margin-top:12px;max-width:720px">Nepal's fiscal year runs from Shrawan to Ashad. These are the usual recurring obligations; confirm exact dates for the current year with the IRD, SSF and OCR.</p>
+  <div class="scroll" style="margin-top:24px;border:1px solid var(--line);border-radius:16px;background:var(--bg)"><table class="wk" id="cal" style="min-width:640px"></table></div>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+  <div class="lab">Templates</div><h2>Ready-made files for your finance routine.</h2>
+  <div class="more"><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Template library</h3><p class="mut">Excel and Google Sheets templates our team uses every month.</p><ul><li>Monthly management report</li><li>Bank reconciliation</li><li>Month-end close and year-end checklists</li><li>Starter chart of accounts</li></ul><a class="btn s" href="https://wa.me/9779869085790?text=Hi%20Arthik%20Advisors%2C%20please%20send%20me%20your%20free%20templates">Request on WhatsApp</a></div></div>
 </div></section>
 
 <script>
@@ -144,5 +203,63 @@ const cf=()=>{const cur=$('c-cur').value,o=num($('c-o').value),rc=num($('c-r').v
  s.setAttribute('viewBox',`0 0 ${Wd} ${Hh}`);
  s.innerHTML=W.map((x,j)=>`<rect x="${pad+j*bw+bw*.18}" y="${Math.min(y(x.bal),y(0))}" width="${bw*.64}" height="${Math.max(1,Math.abs(y(0)-y(x.bal)))}" rx="3" fill="${x.bal<bf?'#C46B4A':'#5C7A7A'}"/>`).join('')+`<line x1="${pad}" x2="${Wd-pad}" y1="${y(bf)}" y2="${y(bf)}" stroke="#D4845A" stroke-dasharray="4 4"/><text x="${Wd-pad}" y="${y(bf)-6}" fill="#A9B1BD" font-size="12" text-anchor="end">Buffer</text>`+(mn<0?`<line x1="${pad}" x2="${Wd-pad}" y1="${y(0)}" y2="${y(0)}" stroke="#A9B1BD"/>`:'')};
 $('cf').addEventListener('input',cf);$('cf').addEventListener('change',cf);const ro=new ResizeObserver(cf);ro.observe($('c-ch'));cf();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// savings
+const PK=[["Essentials",149,229],["Growth",299,459],["Scale",549,849],["Dedicated full-time bookkeeper",1190,1790]];
+const sv=()=>{const c=$('s-cur').value,m=$('s-mode').value,sym=c==='usd'?'US$':'A$';$('s-staff').hidden=m!=='staff';$('s-fee').hidden=m!=='fee';
+ const pk=PK[+$('s-tx').value],ours=(c==='usd'?pk[1]:pk[2])*12;const cur=m==='staff'?num($('s-sal').value)*(1+num($('s-on').value)/100):num($('s-cf').value)*12;
+ const f=n=>sym+Math.round(n).toLocaleString('en-US');const sav=cur-ours;
+ $('s-n').textContent=sav>0?f(sav):'No saving';$('s-rows').innerHTML=[[m==='staff'?'In-house cost a year':'Current fees a year',cur],[`Arthik ${pk[0]} a year`,ours]].map(([l,v])=>`<div class="row"><span>${l}</span><span>${f(v)}</span></div>`).join('')+(sav>0?`<div class="row"><span>Saving</span><span>${Math.round(sav/cur*100)}%</span></div>`:'')};
+$('sv').addEventListener('input',sv);$('sv').addEventListener('change',sv);sv();
+// invoice
+const items=[{d:'Bookkeeping services – month',q:1,p:15000}];
+const di=new Date();$('i-date').value=`${di.getFullYear()}-${String(di.getMonth()+1).padStart(2,'0')}-${String(di.getDate()).padStart(2,'0')}`;
+const drawItems=()=>{$('i-items').innerHTML=items.map((it,k)=>`<div class="it"><input aria-label="Description" data-k="${k}" data-f="d" value="${esc(it.d)}"><input aria-label="Quantity" inputmode="decimal" data-k="${k}" data-f="q" value="${it.q}"><input aria-label="Unit price" inputmode="decimal" data-k="${k}" data-f="p" value="${it.p}"><button type="button" aria-label="Remove item" data-rm="${k}">×</button></div>`).join('')};
+let txt='';
+const iv=()=>{const cur=$('i-cur').value,r=num($('i-tax').value),f=n=>cur+' '+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const sub=items.reduce((a,it)=>a+num(it.q)*num(it.p),0),tax=sub*r/100,typ=$('i-type').value;
+ const id=$('i-fromid').value.trim();
+ $('i-doc').innerHTML=`<div class="doc"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><b style="font:700 17px Manrope,sans-serif">${esc($('i-from').value)}</b>${id?`<div style="font-size:14px;color:#5F6672">Tax no. ${esc(id)}</div>`:''}</div><div style="text-align:right"><h3>${esc(typ)}</h3><div style="font-size:14px;color:#5F6672">${esc($('i-no').value)} · ${esc($('i-date').value)}</div></div></div>
+ <p style="margin-top:18px;font-size:14px;color:#5F6672">${typ==='Receipt'?'Received from':'Bill to'}</p><b>${esc($('i-to').value)}</b>
+ <table><thead><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody>${items.map(it=>`<tr><td>${esc(it.d)}</td><td>${num(it.q)}</td><td>${f(num(it.p))}</td><td>${f(num(it.q)*num(it.p))}</td></tr>`).join('')}
+ <tr><td colspan="3">Subtotal</td><td>${f(sub)}</td></tr>${r?`<tr><td colspan="3">${$('i-tax').selectedOptions[0].text.split(' (')[0]}</td><td>${f(tax)}</td></tr>`:''}<tr class="tot"><td colspan="3">Total</td><td>${f(sub+tax)}</td></tr></tbody></table>
+ <p style="font-size:12.5px;color:#5F6672">Created with the free invoice generator from Arthik Advisors.</p></div>`;
+ txt=`${typ} ${$('i-no').value} · ${$('i-date').value}\n${$('i-from').value}${id?' · Tax no. '+id:''}\n${typ==='Receipt'?'Received from':'Bill to'}: ${$('i-to').value}\n\n`+items.map(it=>`${it.d}  ${num(it.q)} × ${f(num(it.p))} = ${f(num(it.q)*num(it.p))}`).join('\n')+`\n\nSubtotal ${f(sub)}${r?`\nTax ${f(tax)}`:''}\nTotal ${f(sub+tax)}`};
+$('iv').addEventListener('input',e=>{const t=e.target;if(t.dataset.k!=null){items[+t.dataset.k][t.dataset.f]=t.value}iv()});$('iv').addEventListener('change',iv);
+$('i-items').addEventListener('click',e=>{const k=e.target.dataset.rm;if(k!=null&&items.length>1){items.splice(+k,1);drawItems();iv()}});
+$('i-add').onclick=()=>{items.push({d:'',q:1,p:0});drawItems();iv()};
+$('i-print').onclick=()=>{try{window.print()}catch(e){}};
+$('i-copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('i-copy').textContent='Copied'}catch(e){$('i-copy').textContent='Copy not available here'}};
+drawItems();iv();
+// cross-border checklist
+const SIT=[["outsource","Outsourcing bookkeeping to Nepal"],["sub","A subsidiary or branch in Nepal"],["contr","Contractors in Nepal"],["plan","Planning to set up in Nepal"]];
+$('b-sit').innerHTML=SIT.map(([v,l],i)=>`<label><input type="checkbox" value="${v}"${i===0?' checked':''}><span>${l}</span></label>`).join('');
+const HOME={au:["Australia",["BAS: monthly or quarterly, lodged by you or your registered agent","Single Touch Payroll reported each pay run","Superannuation guarantee paid at least quarterly"],["Financial year ends 30 June; company tax return by your tax agent","Taxable payments and other annual reports where they apply"],"Australian Privacy Act: cross-border disclosure of personal information (APP 8)"],
+us:["USA",["Payroll tax deposits and filings through your payroll provider","State sales tax returns where you have nexus"],["Form 1099-NEC for US contractors by 31 January","Federal and state income tax returns via your CPA"],"State privacy laws and contractual confidentiality for personal data"],
+nz:["New Zealand",["GST returns monthly, two-monthly or six-monthly","Payday filing for every pay run","KiwiSaver deductions and contributions"],["Annual income tax return, commonly for a 31 March balance date"],"Privacy Act 2020: overseas disclosure of personal information"],
+uk:["United Kingdom",["VAT returns through Making Tax Digital software, usually quarterly","RTI payroll submissions every pay run"],["Corporation tax return and Companies House accounts","Confirmation statement"],"UK GDPR: international data transfer safeguards and a data processing agreement"],
+eu:["EU country",["VAT returns as required in your country","OSS returns for cross-border consumer sales, where used","Payroll reporting under local rules"],["Annual accounts and corporate tax return via your local adviser"],"GDPR: a data processing agreement and transfer safeguards for personal data sent outside the EU"],
+ca:["Canada",["GST/HST returns and any provincial sales tax","Payroll source deductions remitted to the CRA"],["T4 and T4A slips","Corporate tax return via your accountant"],"PIPEDA or provincial privacy law for personal data handled abroad"]};
+const NPX={outsource:[["Before you start",["Sign an NDA and engagement letter with your provider","Give named user access with MFA, never shared logins or bank logins","Agree who approves and releases payments"]]],
+sub:[["Monthly in Nepal",["VAT return and payment, generally within 25 days after each Nepali month","TDS deposit and e-TDS details","SSF contributions for employees","Payroll approval by your nominated director"]],["Annually in Nepal",["Audit by an independent ICAN-member auditor","Income tax return, generally within three months after the fiscal year (mid-July)","Annual return to the Office of the Company Registrar"]],["Across both",["Agree intercompany balances monthly","Transfer pricing documentation with your tax adviser","Repatriation and foreign exchange rules through your bank and adviser"]]],
+contr:[["Paying contractors in Nepal",["Written contracts covering scope, IP and confidentiality","Check your home country's rules on contractor vs employee status","Keep invoices and payment records for each contractor","Ask your adviser about withholding and reporting obligations in your home country"]]],
+plan:[["Setting up in Nepal",["Foreign investment approval and company registration via a licensed lawyer","PAN and, where required, VAT registration","Bank account and capital inflow through approved channels","SSF registration before hiring","An accounting setup that suits both local audit and group reporting"]]]};
+let ctext='';
+const cb=()=>{const h=HOME[$('b-home').value];const sel=[...$('b-sit').querySelectorAll('input:checked')].map(x=>x.value);
+ const groups=[[`${h[0]}: recurring`,h[1]],[`${h[0]}: annual`,h[2]],["Data protection",[h[3]]]];sel.forEach(s=>NPX[s].forEach(g=>groups.push(g)));
+ $('b-out').innerHTML=groups.map(([t,xs])=>`<div class="cl2h">${t}</div><ul class="cl2">${xs.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`).join('');
+ ctext=groups.map(([t,xs])=>t+'\n'+xs.map(x=>'[ ] '+x).join('\n')).join('\n\n')+'\n\nGeneral checklist from Arthik Advisors. Confirm every item with a licensed adviser.'};
+$('cb').addEventListener('change',cb);cb();
+$('b-copy').onclick=async()=>{try{await navigator.clipboard.writeText(ctext);$('b-copy').textContent='Copied'}catch(e){$('b-copy').textContent='Copy not available here'}};
+// calendar
+const M=["Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra","Baishakh","Jestha","Ashad"],G=["Jul–Aug","Aug–Sep","Sep–Oct","Oct–Nov","Nov–Dec","Dec–Jan","Jan–Feb","Feb–Mar","Mar–Apr","Apr–May","May–Jun","Jun–Jul"];
+const X={0:"New fiscal year begins; close and audit preparation for last year",2:"Income tax return for last year, generally due by month-end (extension possible on application)",5:"First advance tax instalment; extended income tax return deadline",8:"Second advance tax instalment",10:"Annual budget and Finance Act: check new rates",11:"Final advance tax instalment; fiscal year ends"};
+$('cal').innerHTML='<thead><tr><th>Nepali month</th><th>Approx.</th><th>Every month</th><th>Also this month</th></tr></thead><tbody>'+M.map((m,i)=>`<tr><td><b>${m}</b></td><td>${G[i]}</td><td style="text-align:left;white-space:normal">VAT return · TDS deposit · SSF · payroll (for the previous month)</td><td style="text-align:left;white-space:normal">${X[i]||'–'}</td></tr>`).join('')+'</tbody>';
 }
 </script>
