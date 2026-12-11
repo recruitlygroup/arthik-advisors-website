@@ -1,7 +1,15 @@
 """Wrap each page body in the shared head, header and footer."""
 import pathlib, re
 D = pathlib.Path(__file__).parent
-OUT = D.parent
+OUT = D.parent / "public"
+import json, shutil
+CFG = json.loads((D / "config.json").read_text())
+OUT.mkdir(exist_ok=True)
+(OUT / "assets").mkdir(exist_ok=True)
+for f in ("index.html", "site.css"):
+    shutil.copy(D / "static" / f, OUT / f)
+for f in (D / "static" / "assets").iterdir():
+    shutil.copy(f, OUT / "assets" / f.name)
 
 HEAD = """<!DOCTYPE html>
 <html lang="en">
@@ -75,23 +83,5 @@ sys.path.insert(0, str(D))
 import longtail
 built = longtail.build(HEAD, MENU, FOOT, OUT)
 
-# Site URL for sitemap.xml and robots.txt. Change to https://arthikadvisors.com/ when the custom domain is live.
-BASE = "https://recruitlygroup.github.io/arthik-advisors-website/"
-# Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". Leave empty to add no tracking.
-GA_ID = ""
-GA = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA_ID}");'
-      'document.addEventListener("click",e=>{const a=e.target.closest("a[href*=\'wa.me\']");if(a)gtag("event","whatsapp_click",{page:location.pathname})});</script>') if GA_ID else ""
-import re as _re, datetime as _dt
-names = ["index.html"] + list(PAGES) + built
-for n in set(names):
-    f = OUT / n
-    t = f.read_text()
-    t = _re.sub(r"<!--analytics-->.*?<!--/analytics-->", "", t, flags=_re.S)
-    if GA:
-        t = t.replace("</head>", f"<!--analytics-->{GA}<!--/analytics-->\n</head>", 1)
-    f.write_text(t)
-today = _dt.date.today().isoformat()
-urls = "".join(f"<url><loc>{BASE}{'' if n == 'index.html' else n}</loc><lastmod>{today}</lastmod></url>" for n in sorted(set(names)) if n not in ("404.html",))
-(OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
-print("sitemap:", len(set(names)), "urls")
+import postprocess
+postprocess.run(OUT, CFG, ["index.html"] + list(PAGES) + built)

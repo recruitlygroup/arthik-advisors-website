@@ -54,12 +54,12 @@ def int_body(BY):
 </div></section>
 
 <section class="band alt"><div class="wrap two-col">
-  <div><div class="lab">Why clients choose us</div><h2>The care of a local firm. The price of an offshore one.</h2></div>
+  <div><div class="lab">Why clients choose us</div><h2>What every engagement includes.</h2></div>
   <div><ul class="who" style="margin-top:0">
     <li><span class="i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg></span><span>Already trusted by an Australian company for its accounting and payroll</span></li>
     <li><span class="i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg></span><span>A named accountant and a second-person review on every close</span></li>
     <li><span class="i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg></span><span>Security controls published, not promised: NDA, MFA, encrypted devices, no bank logins</span></li>
-    <li><span class="i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg></span><span>Fixed monthly fees below typical market rates, with founding client rates locked for 12 months</span></li>
+    <li><span class="i"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="m5 12 4 4 10-10"/></svg></span><span>Fixed monthly fees for an agreed scope, confirmed in a written proposal</span></li>
   </ul><a class="btn g" href="how-we-work.html" style="margin-top:18px">See how we work</a></div>
 </div></section>
 
